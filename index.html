@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CyberPatriot — Web Design for Local Businesses</title>
+<meta name="description" content="Veteran-owned web design in Martinsburg, WV. Custom websites for local businesses, delivered in about a week, and yours to keep.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- Google Ads: base site tag — REPLACE AW-CONVERSION_ID with your real Conversion ID -->
@@ -18,237 +19,253 @@
 </script>
 <style>
 :root{
-  --bg:#ffffff; --bg2:#f5f7fb; --bg3:#eaeef5;
-  --amber:#b22234; --amber2:#8f1b2a;
-  --navy:#0e1b33; --slate:#4a5568; --white:#0e1b33;
-  --line:#dde3ec; --green:#10b981; --purple:#c084fc;
+  --navy:#0e1b33; --navy2:#16264a; --ink:#0a1426;
+  --red:#b22234; --red2:#8f1b2a; --pink:#ff5a6b; --gold:#f3d27a;
+  --slate:#4a5568; --line:#dde3ec; --bg2:#f5f7fb;
+  --side:440px;
+  /* names the admin modal styles use */
+  --amber:#b22234; --amber2:#8f1b2a; --white:#0e1b33; --bg:#ffffff;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;line-height:1.65;}
-a{color:inherit;text-decoration:none;}
-.wrap{max-width:1120px;margin:0 auto;padding:0 30px;}
-h1,h2,h3,h4{font-family:'Fraunces',serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--navy);background:var(--ink)}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* ── NAV ── */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-nav.wrap{display:flex;align-items:center;justify-content:space-between;height:66px;}
-.brand{font-family:'Fraunces',serif;font-size:21px;font-weight:700;}
-.brand em{color:var(--amber);font-style:italic;}
-.navlinks{display:flex;gap:30px;list-style:none;}
-.navlinks a{font-size:13.5px;font-weight:500;color:var(--slate);transition:color .2s;}
-.navlinks a:hover{color:var(--white);}
-.nav-cta{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;background:var(--amber);color:#ffffff;padding:10px 22px;transition:background .2s;}
-.nav-cta:hover{background:var(--amber2);}
+/* ── LAYOUT ── */
+.app{display:grid;grid-template-columns:minmax(0,1fr) var(--side);min-height:100vh}
 
-/* ── HERO ── */
-.hero{min-height:90vh;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
-.hero::before{content:"";position:absolute;right:0;top:0;width:50%;height:100%;background:var(--bg2);border-left:1px solid var(--line);}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 60px 80px 0;position:relative;z-index:2;}
-.hero-eyebrow{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:26px;}
-.hero h1{font-size:clamp(44px,5.8vw,76px);font-weight:700;line-height:1.06;margin-bottom:26px;}
-.hero h1 em{color:var(--amber);}
-.hero-sub{font-size:17px;color:var(--slate);max-width:440px;margin-bottom:44px;line-height:1.8;}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
-.btn{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;padding:14px 28px;display:inline-block;transition:all .2s;cursor:pointer;border:none;}
-.btn-amber{background:var(--amber);color:#ffffff;}
-.btn-amber:hover{background:var(--amber2);}
-.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--line);}
-.btn-ghost:hover{border-color:var(--slate);}
-.hero-right{display:flex;align-items:center;justify-content:center;padding:60px;position:relative;z-index:2;}
-.hero-right::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(178,34,52,0.07),transparent 70%);pointer-events:none;}
+/* ── STAGE (animated build) ── */
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;color:#fff;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(7,15,30,.86),rgba(7,15,30,.93)),url('flag-bg.jpg') center/cover;}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px}
+.stage-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:28px 36px 0}
+.stage-eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.stage-title{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.15;margin-top:6px}
+.stage-title em{color:var(--pink)}
+.stage-caption{font-size:15px;color:#c9d2e2;margin-top:6px;min-height:24px}
+.play{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;
+  font-size:13px;font-weight:700;padding:10px 14px;min-height:44px;cursor:pointer}
+.play:hover{background:rgba(255,255,255,.16)}
+.stage-main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:24px 70px 20px;min-height:0}
 
-/* ── STATS ── */
-.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);}
-.stat{padding:30px 24px;text-align:center;border-right:1px solid var(--line);}
-.stat:last-child{border-right:none;}
-.stat b{display:block;font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:var(--amber);margin-bottom:4px;line-height:1;}
-.stat span{font-size:12.5px;color:var(--slate);}
+/* browser window */
+.bw-wrap{position:relative;width:min(860px,100%);}
+.bw{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);color:var(--navy)}
+.bw-bar{height:42px;background:#1b2440;display:flex;align-items:center;gap:8px;padding:0 14px}
+.bw-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.bw-url{margin-left:12px;flex:1;height:26px;border-radius:13px;background:rgba(255,255,255,.12);color:#e6ecf8;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;padding:0 14px;overflow:hidden;white-space:nowrap}
+.bw-url svg{flex-shrink:0;opacity:.7}
+.caret{display:inline-block;width:2px;height:14px;background:#fff;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bw-page{position:relative;aspect-ratio:16/10;background:#fff;overflow:hidden}
 
-/* ── SECTIONS ── */
-section{padding:90px 0;border-bottom:1px solid var(--line);}
-.sec-ey{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:14px;}
-.sec-h{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-0.01em;margin-bottom:16px;line-height:1.1;}
-.sec-p{font-size:16px;color:var(--slate);max-width:500px;line-height:1.75;}
+/* mock site being built */
+.mk{position:absolute;inset:0;display:flex;flex-direction:column;gap:3.2%;padding:3% 4%;transition:opacity .6s}
+.blk{position:relative;border:2px dashed transparent;border-radius:6px;transition:all .55s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s);opacity:0;transform:translateY(10px)}
+.mk-nav{height:9%;display:flex;align-items:center;justify-content:space-between;padding:0 3%}
+.mk-hero{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:4%;padding:4%;align-items:center}
+.mk-cards{height:22%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;border:none !important;background:none !important;padding:0}
+.mk-card{display:flex;flex-direction:column;justify-content:center;gap:10%;padding:0 8%}
+.bar{height:9px;border-radius:5px;background:#e3e8f0;transition:all .5s;transition-delay:var(--d,0s)}
+.logo-blk{width:16%;height:46%;border-radius:4px;background:#e3e8f0;transition:all .5s}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nav-links .bar{width:42px;height:7px}
+.nav-btn{width:70px;height:22px;border-radius:4px;background:#e3e8f0;transition:all .5s}
+.h-title{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(16px,2.6vw,34px);line-height:1.05;color:transparent;background:#e3e8f0;border-radius:6px;transition:all .5s;transition-delay:.1s}
+.h-btn{display:inline-block;margin-top:14px;font-size:clamp(9px,.9vw,13px);font-weight:800;padding:9px 16px;border-radius:5px;color:transparent;background:#e3e8f0;transform:scale(.9);transition:all .45s cubic-bezier(.3,1.6,.5,1);transition-delay:.35s}
+.h-art{height:88%;border-radius:10px;background:#eef1f6;position:relative;overflow:hidden;transition:all .6s;transition-delay:.2s}
+.h-art .sun{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;left:31%;top:18%;background:#fff;opacity:0;transform:scale(.6);transition:all .7s;transition-delay:.45s}
+.h-art .hill{position:absolute;left:-10%;right:-10%;bottom:-30%;height:65%;border-radius:50%;opacity:0;transition:all .7s;transition-delay:.55s}
+.h-art .hill.b{left:30%;right:-40%;bottom:-38%;height:70%;transition-delay:.65s}
+.ic{width:22px;height:22px;border-radius:50%;background:#e3e8f0;transition:all .5s;transition-delay:var(--d,0s)}
 
-/* ── WHAT YOU GET ── */
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);margin-top:52px;}
-.benefit{background:var(--bg2);padding:38px 32px;}
-.benefit-icon{width:44px;height:44px;background:rgba(178,34,52,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:22px;}
-.benefit h3{font-size:19px;font-weight:700;letter-spacing:-0.01em;margin-bottom:10px;}
-.benefit p{font-size:14.5px;color:var(--slate);line-height:1.75;}
+/* phase: wireframe outlines appear */
+.p1 .blk{opacity:1;transform:none;border-color:#9fb0cc}
+/* phase: design fills it in */
+.p2 .blk{border-color:transparent}
+.p2 .mk-nav{background:var(--navy)}
+.p2 .logo-blk{background:var(--red)}
+.p2 .nav-links .bar{background:rgba(255,255,255,.55)}
+.p2 .nav-btn{background:var(--red)}
+.p2 .mk-hero{background:linear-gradient(120deg,#fdf3e7,#f7e1e4)}
+.p2 .h-title{background:transparent;color:var(--navy)}
+.p2 .h-title em{color:var(--red);font-style:italic}
+.p2 .mk-hero .bar{background:#c9cfda}
+.p2 .h-btn{background:var(--navy);color:#fff;transform:none}
+.p2 .h-art{background:linear-gradient(180deg,#ffb07a 0%,#ff7a6b 55%,#b22234 100%)}
+.p2 .h-art .sun{opacity:.95;transform:none;background:#fff3c4}
+.p2 .h-art .hill{opacity:1;background:#0e1b33}
+.p2 .h-art .hill.b{background:#25407a}
+.p2 .mk-card{background:#f5f7fb;border:1px solid #e3e8f0}
+.p2 .ic{background:var(--red)}
+.p2 .mk-card:nth-child(2) .ic{background:var(--navy)}
+.p2 .mk-card:nth-child(3) .ic{background:#d4a73a}
+.p2 .mk-foot{background:var(--navy)}
+.mk-foot{height:5%}
 
-/* ── PORTFOLIO ── */
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
-.port-card{background:var(--bg2);border:1px solid var(--line);overflow:hidden;transition:border-color .22s,transform .22s;}
-.port-card:hover{border-color:rgba(178,34,52,0.45);transform:translateY(-4px);}
-.port-img{aspect-ratio:16/9;overflow:hidden;}
-.port-img svg{width:100%;height:100%;display:block;}
-.port-body{padding:22px 24px 26px;border-top:1px solid var(--line);}
-.port-industry{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:8px;}
-.port-body h3{font-size:19px;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px;}
-.port-body p{font-size:14px;color:var(--slate);line-height:1.7;margin-bottom:18px;}
-.port-link{font-size:13px;font-weight:700;color:var(--amber);display:inline-flex;align-items:center;gap:6px;transition:gap .2s;}
-.port-link:hover{gap:10px;}
+/* code editor */
+.code{position:absolute;left:-46px;bottom:-34px;width:min(360px,48%);background:#0b1220;border:1px solid #24314f;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.6);
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.6;color:#c9d2e2;opacity:0;transform:translateY(24px) scale(.96);transition:all .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
+.code-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #1d2a45;font-size:11.5px;color:#8b9bb4}
+.code-bar b{color:#fff;font-weight:700}
+.code pre{margin:0;padding:12px 14px 14px;white-space:pre-wrap;min-height:170px;font:inherit}
+.code .tg{color:#ff7a8a}.code .at{color:#f3d27a}.code .st{color:#7fd6a3}.code .pr{color:#7cc4ff}
+.code-prog{height:3px;background:#1d2a45}.code-prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 3.6s linear}
+.p3 .code{opacity:1;transform:none}
+.p3 .code-prog span{width:100%}
 
-/* ── PRICING ── */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:52px;}
-.price-col{padding:36px 30px;border-right:1px solid var(--line);position:relative;}
-.price-col:last-child{border-right:none;}
-.price-col.hot{background:rgba(178,34,52,0.03);}
-.price-col.hot::before{content:"Most Popular";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--amber);color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;padding:4px 14px;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;}
-.price-bar{height:3px;position:absolute;top:0;left:0;right:0;}
-.price-col:nth-child(1) .price-bar{background:#10b981;}
-.price-col:nth-child(2) .price-bar{background:var(--amber);}
-.price-col:nth-child(3) .price-bar{background:var(--purple);}
-.price-name{font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--slate);margin-bottom:14px;display:block;}
-.price-amount{font-family:'Fraunces',serif;font-size:52px;font-weight:700;letter-spacing:-0.01em;line-height:1;margin-bottom:4px;}
-.price-days{font-size:12.5px;font-weight:700;color:var(--amber);display:block;margin-bottom:18px;}
-.price-desc{font-size:14px;color:var(--slate);line-height:1.72;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line);}
-.price-feats{list-style:none;margin-bottom:28px;}
-.price-feats li{font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;color:var(--slate);}
-.price-feats li:last-child{border-bottom:none;}
-.price-feats li::before{content:"✓";color:var(--amber);font-weight:800;font-size:11px;flex-shrink:0;}
-.price-feats li.dim::before{content:"—";color:#a0aab8;}
-.price-feats li.dim{color:#3a4a5e;}
-.price-btn{display:block;width:100%;text-align:center;padding:13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;border:none;transition:all .2s;}
-.pb-ghost{background:transparent;color:var(--white);border:1px solid var(--line);}
-.pb-ghost:hover{border-color:var(--slate);}
-.pb-amber{background:var(--amber);color:#ffffff;}
-.pb-amber:hover{background:var(--amber2);}
-.pb-purple{background:rgba(192,132,252,0.14);color:var(--purple);border:1px solid rgba(192,132,252,0.32);}
-.pb-purple:hover{background:rgba(192,132,252,0.24);}
+/* phone */
+.phone{position:absolute;right:-40px;bottom:-46px;width:min(170px,24%);background:#05080f;border-radius:28px;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px #2b3550;
+  opacity:0;transform:translateY(40px) rotate(6deg);transition:all .7s cubic-bezier(.2,.8,.2,1);z-index:3}
+.phone-scr{border-radius:21px;overflow:hidden;background:#fff;aspect-ratio:9/18.5;display:flex;flex-direction:column;gap:6px;padding:16px 8px 8px;position:relative}
+.phone-scr::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:10px;border-radius:6px;background:#05080f}
+.ph-nav{height:16px;border-radius:3px;background:var(--navy)}
+.ph-hero{flex:1.1;border-radius:6px;background:linear-gradient(180deg,#ffb07a,#ff7a6b 60%,#b22234);position:relative;overflow:hidden}
+.ph-hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:60%;border-radius:50%;background:var(--navy)}
+.ph-title{height:10px;width:75%;border-radius:3px;background:var(--navy)}
+.ph-bar{height:6px;width:90%;border-radius:3px;background:#d5dbe5}
+.ph-btn{height:16px;width:55%;border-radius:4px;background:var(--red)}
+.ph-card{height:34px;border-radius:5px;background:#f5f7fb;border:1px solid #e3e8f0}
+.p4 .phone{opacity:1;transform:rotate(4deg)}
 
-/* ── PROCESS ── */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:52px;}
-.step{padding:36px 28px;border-right:1px solid var(--line);position:relative;}
-.step:last-child{border-right:none;}
-.step::after{content:"→";position:absolute;right:-12px;top:36px;color:var(--amber);font-size:16px;z-index:2;}
-.step:last-child::after{display:none;}
-.step-n{font-family:'Fraunces',serif;font-size:48px;font-weight:400;font-style:italic;color:rgba(178,34,52,0.14);line-height:1;margin-bottom:18px;}
-.step h3{font-size:17px;font-weight:700;letter-spacing:-0.01em;margin-bottom:8px;}
-.step p{font-size:14px;color:var(--slate);line-height:1.72;}
+/* launch */
+.toast{position:absolute;top:58px;right:-24px;z-index:4;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:12px;padding:12px 16px;
+  font-weight:800;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(-12px) scale(.9);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+.toast .ok{width:26px;height:26px;border-radius:50%;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.toast small{display:block;font-weight:600;color:var(--slate);font-size:12px}
+.p5 .toast{opacity:1;transform:none}
+.spark{position:absolute;z-index:4;width:14px;height:14px;color:var(--gold);opacity:0;pointer-events:none}
+.p5 .spark{animation:pop 1.6s ease-out forwards;animation-delay:var(--d,0s)}
+@keyframes pop{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(160deg)}}
 
-/* ── INQUIRY FORM ── */
-.form-shell{background:var(--bg2);border:1px solid var(--line);padding:52px;max-width:740px;margin:52px auto 0;position:relative;}
-.form-shell::before{content:"";position:absolute;inset:14px;border:1px dashed rgba(178,34,52,0.18);pointer-events:none;}
-.form-head{margin-bottom:36px;}
-.form-head h3{font-size:28px;font-weight:700;letter-spacing:-0.01em;margin-bottom:8px;}
-.form-head p{font-size:15px;color:var(--slate);line-height:1.7;}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
-.field label{display:block;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--slate);margin-bottom:8px;}
-.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--white);padding:13px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;transition:border-color .2s;}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--amber);}
-.field select option{background:var(--bg);}
-.field textarea{resize:vertical;min-height:100px;}
+/* real examples */
+.ex{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:#fff}
+.ex img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ex1 .ex.e1,.ex2 .ex.e2{opacity:1}
+.ex1 .mk,.ex2 .mk{opacity:0}
+.ex1 .code,.ex2 .code,.ex1 .phone,.ex2 .phone,.ex1 .toast,.ex2 .toast{opacity:0 !important;transform:translateY(20px) !important}
+.ex-cap{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(10,20,38,.88);color:#fff;border-radius:10px;padding:10px 14px;
+  font-size:13px;opacity:0;transform:translateY(10px);transition:all .5s;pointer-events:none}
+.ex-cap b{font-size:14px}
+.ex-cap span{color:#c9d2e2}
+.ex-cap a{color:var(--gold);font-weight:800;text-decoration:none;padding:4px 0}
+.ex-cap a:hover{text-decoration:underline}
+.ex1 .ex-cap.c1,.ex2 .ex-cap.c2{opacity:1;transform:none;pointer-events:auto}
 
-/* ── FOOTER ── */
-footer{padding:48px 0;}
-.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
-.foot-links{display:flex;gap:24px;}
-.foot-links a{font-size:13.5px;color:var(--slate);font-weight:500;transition:color .2s;}
-.foot-links a:hover{color:var(--white);}
-.foot-c{font-size:13px;color:var(--slate);}
+/* steps strip */
+.steps-strip{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 36px 26px}
+.chip{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#c9d2e2;font-size:13px;font-weight:700;
+  padding:10px 16px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip b{font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b9bb4}
+.chip:hover{border-color:rgba(255,255,255,.45);color:#fff}
+.chip.done{color:#fff}
+.chip.done b{color:var(--gold)}
+.chip.active{background:var(--red);border-color:var(--red);color:#fff}
+.chip.active b{color:#fff}
+.chip i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold)}
+.chip.active i{animation:fill var(--dur,3s) linear forwards}
+.paused .chip.active i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
 
-/* ── QUOTE BUTTON ── */
-#quote-btn{position:fixed;bottom:28px;right:28px;z-index:500;background:var(--amber);color:#ffffff;border:none;cursor:pointer;box-shadow:0 4px 24px rgba(178,34,52,0.35);display:flex;align-items:center;gap:10px;padding:14px 22px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;transition:all .2s;}
-#quote-btn:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 6px 28px rgba(178,34,52,0.45);}
-#quote-btn svg{flex-shrink:0;}
+/* ── SIDEBAR ── */
+.side{background:#fff;min-height:100vh;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.side-in{padding:30px 34px 0;flex:1}
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--navy)}
+.brand em{color:var(--red);font-style:italic}
+.brand-flag{width:30px;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(14,27,51,.12)}
+.lock{background:none;border:none;color:var(--slate);cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.lock:hover{color:var(--red)}
+.vet{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 12px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.vet svg{color:var(--pink)}
+.side h1{font-family:'Fraunces',serif;font-weight:700;font-size:31px;line-height:1.15;margin-top:16px}
+.side h1 em{color:var(--red)}
+.lede{font-size:15.5px;color:var(--slate);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.fact{background:var(--bg2);border:1px solid var(--line);padding:10px 10px 9px;text-align:center}
+.fact b{display:block;font-family:'Fraunces',serif;font-size:19px;line-height:1.1}
+.fact span{display:block;font-size:11.5px;color:var(--slate);line-height:1.35;margin-top:4px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.how{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:14px}
+.how li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.how .n{width:40px;height:40px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:17px}
+.how h3{font-size:15.5px;font-weight:800;line-height:1.3}
+.how p{font-size:14px;color:var(--slate);margin-top:2px}
+.how-note{margin-top:14px;font-size:13.5px;color:var(--slate);background:var(--bg2);border-left:3px solid var(--gold);padding:10px 12px}
+.work-links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.work-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:11px 14px;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.work-links a span{color:var(--slate);font-weight:500;font-size:12.5px}
+.work-links a:hover{border-color:var(--navy);background:var(--bg2)}
 
-/* ── MOBILE NAV HAMBURGER ── */
-.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
-.nav-hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;}
-.mobile-nav{display:none;position:fixed;inset:0;top:66px;background:var(--bg2);z-index:49;flex-direction:column;padding:32px 24px;gap:0;border-top:1px solid var(--line);}
-.mobile-nav.open{display:flex;}
-.mobile-nav a{display:block;font-size:18px;font-weight:600;color:var(--slate);padding:18px 0;border-bottom:1px solid var(--line);transition:color .2s;}
-.mobile-nav a:hover{color:var(--white);}
-.mobile-nav .m-cta{margin-top:24px;background:var(--amber);color:#ffffff;text-align:center;padding:16px;font-weight:700;font-size:15px;border-bottom:none;}
+/* form */
+.form{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #b8c2d1;background:#fff;color:var(--navy);padding:11px 12px;font:15px 'Plus Jakarta Sans',sans-serif;border-radius:0}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(14,27,51,.12)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--slate);line-height:1.5;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:1px;accent-color:var(--navy);flex-shrink:0}
+.agree a{color:var(--red)}
+.send{background:var(--navy);color:#fff;border:none;padding:15px;font-size:15px;font-weight:800;cursor:pointer;min-height:50px}
+.send:hover{background:var(--navy2)}
+.send:disabled{opacity:.6;cursor:wait}
+.alt{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.alt button,.alt a{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);
+  padding:11px 12px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;min-height:44px}
+.alt button:hover,.alt a:hover{background:var(--bg2)}
+.side-foot{margin-top:36px;padding:22px 34px 26px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--slate)}
+.side-foot .lg{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+.side-foot nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin:8px 0 12px}
+.side-foot nav a{padding:4px 0;color:var(--slate)}
+.side-foot nav a:hover{color:var(--navy)}
 
-/* ── RESPONSIVE ── */
-/* Prevent ANY horizontal overflow globally */
-html{overflow-x:hidden;}
-body{overflow-x:hidden;max-width:100vw;}
-
-@media(max-width:860px){
-  /* NAV */
-  .navlinks{display:none;}
-  .nav-cta{display:none;}
-  .nav-hamburger{display:flex;}
-
-  /* HERO — single column, hide illustration */
-  .hero{grid-template-columns:1fr;min-height:auto;}
-  .hero::before{display:none;}
-  .hero-left{padding:60px 0 48px;}
-  .hero h1{font-size:clamp(36px,9vw,54px);}
-  .hero-sub{font-size:15px;max-width:100%;}
-  .hero-right{display:none;}
-
-  /* STATS */
-  .stats-strip{grid-template-columns:1fr 1fr;}
-  .stat{padding:22px 16px;}
-  .stat b{font-size:26px;}
-
-  /* SECTIONS */
-  section{padding:60px 0;}
-  .sec-h{font-size:clamp(24px,6vw,36px);}
-
-  /* BENEFITS */
-  .benefits{grid-template-columns:1fr;}
-  .benefit{padding:28px 24px;}
-
-  /* PORTFOLIO */
-  .portfolio-grid{grid-template-columns:1fr;}
-
-  /* PRICING */
-  .price-grid{grid-template-columns:1fr;}
-  .price-col{border-right:none;border-bottom:1px solid var(--line);padding:28px 22px;}
-  .price-col:last-child{border-bottom:none;}
-  .price-col.hot::before{font-size:9px;padding:3px 10px;}
-  .price-amount{font-size:42px;}
-
-  /* PROCESS STEPS */
-  .steps{grid-template-columns:1fr;}
-  .step{border-right:none;border-bottom:1px solid var(--line);padding:28px 22px;}
-  .step:last-child{border-bottom:none;}
-  .step::after{display:none;}
-
-  /* FORM */
-  .form-grid{grid-template-columns:1fr;}
-  .form-shell{padding:28px 20px;margin:32px 0 0;}
-  .form-shell::before{display:none;}
-
-  /* FOOTER */
-  .foot{flex-direction:column;align-items:flex-start;gap:16px;}
-  .foot-links{flex-wrap:wrap;gap:16px;}
-
-  /* QUOTE BUTTON */
-  #quote-btn{padding:12px 16px;font-size:13px;bottom:20px;right:16px;}
-
-  /* Prevent iOS Safari input zoom across the whole page */
-  input, select, textarea{font-size:16px !important;}
-
-  /* ADMIN MODAL — mobile fixes */
-  #admin-overlay{align-items:flex-start;padding:16px;padding-top:max(16px, env(safe-area-inset-top));overflow-y:auto;}
-  .admin-modal{padding:28px 20px;max-height:none;}
-  .admin-modal::before{display:none;}
-  .admin-input{font-size:16px;} /* prevents iOS Safari zoom on focus */
-  .admin-sub{margin-bottom:18px;}
-  .admin-btn{padding:16px;font-size:15px;} /* bigger tap target */
-
-  /* WRAP PADDING */
-  .wrap{padding:0 20px;}
+.mtop{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.mtop .brand{font-size:20px}
+.mtop-cta{background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:800;padding:11px 14px;min-height:44px;display:inline-flex;align-items:center}
+/* ── PHONE / TABLET ── */
+@media (max-width:1100px){
+  :root{--side:400px}
+  .stage-main{padding:20px 48px 16px}
+  .code{left:-20px}.phone{right:-18px}
+}
+@media (max-width:900px){
+  .app{display:block}
+  .stage{position:relative;height:auto;min-height:0}
+  .stage-top{padding:20px 18px 0}
+  .stage-main{padding:22px 28px 40px}
+  .code{left:-8px;bottom:-44px;width:56%;font-size:8.5px;line-height:1.5}
+  .code-bar{padding:6px 9px;font-size:9.5px}
+  .code pre{min-height:0;max-height:92px;overflow:hidden;padding:7px 9px}
+  .mtop{display:flex}
+  .side-top{display:none}
+  .stage-main{padding-bottom:56px}
+  .phone{right:-10px;bottom:-38px;width:28%;border-radius:20px;padding:5px}
+  .phone-scr{border-radius:16px;padding:12px 5px 5px;gap:4px}
+  .toast{right:-6px;top:50px;font-size:12px;padding:9px 12px}
+  .steps-strip{padding:10px 12px 20px;gap:6px}
+  .chip{padding:8px 11px;font-size:12px}
+  .side{min-height:0;border-left:none}
+  .side-in{padding:26px 18px 0}
+  .side-foot{padding:20px 18px 26px}
+  .ex-cap{left:8px;right:8px;bottom:8px;font-size:12px;padding:8px 10px}
+}
+@media (max-width:420px){
+  .row2{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .side h1{font-size:27px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  .caret{display:none}
 }
 
-@media(max-width:480px){
-  .stats-strip{grid-template-columns:1fr 1fr;}
-  .stat{padding:18px 12px;}
-  .hero h1{font-size:clamp(32px,8vw,44px);}
-  .hero-ctas{flex-direction:column;}
-  .hero-ctas .btn{text-align:center;}
-  .price-amount{font-size:38px;}
-  #quote-btn span{display:none;}
-  #quote-btn{padding:14px;border-radius:50%;width:52px;height:52px;justify-content:center;}
-}
+/* admin modal (owner login) */
 /* ── ADMIN LOGIN MODAL ── */
 #admin-overlay{display:none;position:fixed;inset:0;z-index:600;background:rgba(14,27,51,0.55);align-items:center;justify-content:center;padding:24px;}
 #admin-overlay.open{display:flex;}
@@ -271,360 +288,151 @@ body{overflow-x:hidden;max-width:100vw;}
 .admin-btn:disabled{opacity:0.55;cursor:not-allowed;}
 @keyframes adm-shake{0%,100%{transform:translateX(0);}25%,75%{transform:translateX(-8px);}50%{transform:translateX(8px);}}
 .admin-modal.shake{animation:adm-shake .35s ease;}
-
-/* ── LIGHT THEME + FLAG WATERMARK ── */
-.flag-bg{position:fixed;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
-.flag-bg svg{width:min(82vw,980px);height:auto;opacity:0.2;transform:perspective(1400px) rotateY(-8deg) skewY(-1.5deg);filter:drop-shadow(0 18px 40px rgba(14,27,51,0.25));}
-@media(max-width:860px){.flag-bg svg{width:118vw;opacity:0.16;}}
-header,.hero,.stats-strip,section,footer{position:relative;z-index:1;}
-header{z-index:50;}
-.hero::before{background:rgba(245,247,251,0.75);}
-.brand{display:inline-flex;align-items:center;gap:10px;}
-.brand-flag{width:30px;height:auto;flex-shrink:0;border-radius:2px;box-shadow:0 0 0 1px rgba(14,27,51,0.12);}
-.port-card{box-shadow:0 1px 3px rgba(14,27,51,0.06);}
-.port-card:hover{box-shadow:0 10px 30px rgba(14,27,51,0.10);}
-.form-shell,.step,.stat{background:rgba(255,255,255,0.92);}
-.btn-ghost{border-color:#b8c2d1;}
-.btn-ghost:hover{border-color:var(--navy);}
-.step-n{color:rgba(178,34,52,0.35);}
-#quote-btn{background:var(--navy);box-shadow:0 4px 20px rgba(14,27,51,0.3);}
-#quote-btn:hover{background:var(--amber);box-shadow:0 6px 24px rgba(178,34,52,0.35);}
-
-/* ── WORK SHOWCASE (big window carousel) ── */
-.showcase{margin-top:44px;background:#ffffff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(14,27,51,0.16);}
-.sc-chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#eef1f6;border-bottom:1px solid var(--line);}
-.sc-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
-.sc-url{flex:1;min-width:0;margin:0 12px;background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:12.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sc-count{font-size:12.5px;font-weight:700;color:var(--slate);flex-shrink:0;}
-.sc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none;}
-.sc-track::-webkit-scrollbar{display:none;}
-.sc-track .port-card{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);border:none !important;border-radius:0;box-shadow:none;background:#ffffff;transform:none !important;}
-.sc-track .port-card:hover{box-shadow:none;}
-.sc-track .port-img{aspect-ratio:auto;height:100%;min-height:340px;}
-@media(max-width:860px){.sc-track .port-img{aspect-ratio:16/9;height:auto;min-height:0;}}
-.sc-track .port-body{border-top:none;border-left:1px solid var(--line);padding:40px 36px;display:flex;flex-direction:column;justify-content:center;}
-.sc-track .port-body h3{font-size:28px;margin-bottom:12px;}
-.sc-track .port-body p{font-size:15.5px;margin-bottom:24px;}
-.sc-track .port-link{font-size:14px;align-self:flex-start;background:var(--amber);color:#ffffff !important;padding:12px 20px;}
-.sc-track .port-link:hover{background:var(--amber2);}
-.sc-nav{display:flex;align-items:center;justify-content:center;gap:20px;padding:16px;border-top:1px solid var(--line);background:#fafbfd;}
-.sc-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
-.sc-arrow:hover{background:var(--navy);color:#ffffff;border-color:var(--navy);}
-.sc-pips{display:flex;gap:4px;}
-.sc-pip{width:28px;height:44px;border:none;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
-.sc-pip::before{content:"";width:9px;height:9px;border-radius:50%;background:#c5cdd9;transition:all .2s;}
-.sc-pip.on::before{background:var(--amber);width:22px;border-radius:5px;}
-@media(max-width:860px){
-  .sc-track .port-card{grid-template-columns:1fr;}
-  .sc-track .port-body{border-left:none;border-top:1px solid var(--line);padding:24px 22px;}
-  .sc-track .port-body h3{font-size:22px;}
-  .sc-count{display:none;}
-  .sc-pip{width:22px;}
-}
-
-/* ── HERO: full width, compact ── */
-.hero{display:block;min-height:0;}
-.hero::before{display:none;}
-.hero-left{padding:64px 30px 56px;}
-.hero h1{font-size:clamp(36px,4.1vw,56px);max-width:none;margin-bottom:20px;}
-.hero-sub{max-width:760px;margin-bottom:32px;}
-@media(max-width:860px){.hero-left{padding:44px 20px 40px;}}
-
-/* ── PHOTO BACKGROUND ── */
-body{background:#0e1b33;}
-.flag-bg{display:block;}
-.flag-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
-.flag-bg svg{display:none;}
-/* hero sits right on the flag */
-.hero{background:linear-gradient(90deg,rgba(8,14,26,0.82) 0%,rgba(8,14,26,0.55) 55%,rgba(8,14,26,0.15) 100%);border-bottom:none;}
-.hero-left{padding:110px 30px 100px;}
-.hero h1{color:#ffffff;text-shadow:0 2px 18px rgba(0,0,0,0.45);}
-.hero h1 em{color:#ff5a6b;}
-.hero-eyebrow{color:#ffd6db;}
-.hero-sub{color:#e8ecf3;text-shadow:0 1px 8px rgba(0,0,0,0.5);}
-.hero .btn-ghost{color:#ffffff;border-color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.06);}
-.hero .btn-ghost:hover{background:#ffffff;color:#0e1b33;border-color:#ffffff;}
-.stats-strip{background:rgba(14,27,51,0.88);border-bottom:none;}
-.stats-strip .stat{background:transparent;border-color:rgba(255,255,255,0.12);}
-.stats-strip .stat b{color:#ffffff;}
-.stats-strip .stat span{color:#c9d2e2;}
-/* content sections: white panels with the flag peeking through */
-section{background:rgba(255,255,255,0.80);}
-section#work{margin-top:0;}
-section#process{background:rgba(245,247,251,0.82);}
-footer{background:rgba(255,255,255,0.97);}
-@media(max-width:860px){.hero-left{padding:72px 20px 64px;}.flag-bg img{object-position:30% center;}}
-
-/* ── BLUE BUTTONS ── */
-:root{--blue:#0e1b33;--blue2:#1b2d52;}
-.btn-amber,.nav-cta,.mobile-nav .m-cta,.admin-btn,.sc-track .port-link,#quote-btn{background:var(--blue) !important;color:#ffffff !important;}
-.btn-amber:hover,.nav-cta:hover,.admin-btn:hover,.sc-track .port-link:hover,#quote-btn:hover{background:var(--blue2) !important;}
-#quote-btn{box-shadow:0 4px 20px rgba(14,27,51,0.4);}
-.sc-pip.on::before{background:var(--blue);}
-.sc-arrow:hover{background:var(--blue);border-color:var(--blue);}
-.btn-ghost{border-color:var(--blue);color:var(--blue);}
-.btn-ghost:hover{background:var(--blue);color:#ffffff;border-color:var(--blue);}
-.hero .btn-amber{box-shadow:0 6px 24px rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.35);}
-
-/* ── CENTERED LAYOUT ── */
-.hero-left{align-items:center;text-align:center;}
-.hero-sub{margin-left:auto;margin-right:auto;}
-.hero-ctas{justify-content:center;}
-.hero{background:radial-gradient(ellipse at center,rgba(8,14,26,0.80) 0%,rgba(8,14,26,0.62) 55%,rgba(8,14,26,0.35) 100%);}
-section .wrap > .sec-ey,section .wrap > .sec-h,section .wrap > .sec-p{text-align:center;margin-left:auto;margin-right:auto;}
-.sec-h{max-width:none;}
-.step{text-align:center;}
-.sc-track .port-body{align-items:center;text-align:center;}
-.sc-track .port-link{align-self:center;}
-.form-head{text-align:center;}
-.foot{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;}
-.foot-links{justify-content:center;flex-wrap:wrap;}
-@media(max-width:860px){.foot{align-items:center;}}
-
-/* ── BLUE CONTENT BOXES ── */
-:root{--box:#0e1b33;--box-d:#0a1426;--box-line:rgba(255,255,255,0.14);--box-text:#d6def0;}
-.steps{border-color:var(--box-line);background:var(--box);box-shadow:0 18px 44px rgba(14,27,51,0.28);}
-.step{background:var(--box) !important;border-color:var(--box-line) !important;}
-.step h3{color:#ffffff;}
-.step p{color:var(--box-text);}
-.step-n{color:rgba(255,255,255,0.35) !important;}
-.step::after{color:#ffffff;}
-.showcase{border-color:var(--box-d);background:var(--box);box-shadow:0 24px 60px rgba(14,27,51,0.32);}
-.sc-chrome{background:var(--box-d);border-bottom-color:var(--box-line);}
-.sc-url{background:rgba(255,255,255,0.1);border-color:var(--box-line);color:#e6ecf8;}
-.sc-count{color:var(--box-text);}
-.sc-track .port-card{background:var(--box) !important;}
-.sc-track .port-body{background:var(--box);border-color:var(--box-line) !important;}
-.sc-track .port-body h3{color:#ffffff;}
-.sc-track .port-body p{color:var(--box-text);}
-.sc-track .port-industry{color:#ffb3bc;}
-.sc-track .port-link{background:#ffffff !important;color:var(--box) !important;}
-.sc-track .port-link:hover{background:#e6ecf8 !important;}
-.sc-nav{background:var(--box-d);border-top-color:var(--box-line);}
-.sc-arrow{background:transparent;border-color:rgba(255,255,255,0.4);color:#ffffff;}
-.sc-arrow:hover{background:#ffffff !important;color:var(--box);border-color:#ffffff !important;}
-.sc-pip::before{background:rgba(255,255,255,0.35);}
-.sc-pip.on::before{background:#ffffff !important;}
-.form-shell{background:var(--box) !important;border-color:var(--box-d);box-shadow:0 24px 60px rgba(14,27,51,0.32);}
-.form-shell::before{border-color:rgba(255,255,255,0.18);}
-.form-head h3{color:#ffffff;}
-.form-head p,.form-shell .field label{color:var(--box-text);}
-.form-shell .field input,.form-shell .field select,.form-shell .field textarea{background:#ffffff;border-color:transparent;color:#0e1b33;}
-.form-shell .field input:focus,.form-shell .field select:focus,.form-shell .field textarea:focus{border-color:#ffb3bc;box-shadow:0 0 0 3px rgba(255,179,188,0.35);}
-.form-shell .field select option{background:#ffffff;color:#0e1b33;}
-.form-shell label span{color:var(--box-text) !important;}
-.form-shell label span a{color:#ffffff !important;text-decoration:underline;}
-.form-shell .btn-amber{background:#ffffff !important;color:var(--box) !important;}
-.form-shell .btn-amber:hover{background:#e6ecf8 !important;}
-
-/* ── FOOTER LEGAL ── */
-.foot-legal{border-top:1px solid var(--line);padding:22px 0 26px;text-align:center;}
-.foot-legal-h{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:var(--navy);margin-bottom:10px;}
-.foot-legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;}
-.foot-legal-links a{font-size:13px;color:var(--slate);padding:4px 0;transition:color .2s;}
-.foot-legal-links a:hover{color:var(--navy);text-decoration:underline;}
-.foot .brand{gap:0;}
-footer{padding-bottom:0;}
-.foot{padding-bottom:26px;}
-
-/* real screenshots in the showcase */
-.sc-track .port-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
-
-/* ── VETERAN-OWNED BADGE ── */
-.vet-badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:9px 18px 9px 14px;border:1px solid rgba(255,255,255,0.55);background:rgba(14,27,51,0.72);color:#ffffff;font-size:12.5px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;box-shadow:0 6px 22px rgba(0,0,0,0.3);}
-.vet-badge svg{color:#ff5a6b;flex-shrink:0;}
-.foot-vet{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);}
-.foot-vet svg{color:#b22234;}
-@media(max-width:480px){.vet-badge{font-size:11px;letter-spacing:0.12em;padding:8px 14px 8px 12px;}}
+.admin-modal{background:#ffffff;}
+.admin-btn{background:var(--navy);}
+.admin-btn:hover{background:var(--navy2);}
+@media (max-width:640px){#admin-overlay{align-items:flex-start;padding:16px;overflow-y:auto;}.admin-modal{padding:28px 20px;}.admin-modal::before{display:none;}.admin-input{font-size:16px;}.admin-btn{padding:16px;font-size:15px;}}
+@media (max-width:900px){.field input,.field select,.field textarea{font-size:16px;}}
 </style>
 </head>
 <body>
 
-<!-- fixed flag watermark -->
-<div class="flag-bg"><img src="flag-bg.jpg" alt=""></div>
-
-<!-- ── NAV ── -->
-<header>
-  <nav class="wrap">
-    <a href="#" class="brand"><svg class="brand-flag" viewBox="0 0 247 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="247" height="130" fill="#ffffff"/><g fill="#b22234"><rect y="0.000" width="247" height="10.000"/><rect y="20.000" width="247" height="10.000"/><rect y="40.000" width="247" height="10.000"/><rect y="60.000" width="247" height="10.000"/><rect y="80.000" width="247" height="10.000"/><rect y="100.000" width="247" height="10.000"/><rect y="120.000" width="247" height="10.000"/></g><rect width="98.8" height="70" fill="#3c3b6e"/><g fill="#ffffff"><polygon points="8.19,3.02 9.09,5.78 11.99,5.78 9.64,7.49 10.54,10.26 8.19,8.55 5.84,10.26 6.74,7.49 4.39,5.78 7.29,5.78"/><polygon points="24.57,3.02 25.47,5.78 28.37,5.78 26.02,7.49 26.92,10.26 24.57,8.55 22.22,10.26 23.12,7.49 20.77,5.78 23.67,5.78"/><polygon points="40.95,3.02 41.85,5.78 44.75,5.78 42.40,7.49 43.30,10.26 40.95,8.55 38.60,10.26 39.50,7.49 37.15,5.78 40.05,5.78"/><polygon points="57.33,3.02 58.23,5.78 61.13,5.78 58.78,7.49 59.68,10.26 57.33,8.55 54.98,10.26 55.88,7.49 53.53,5.78 56.43,5.78"/><polygon points="73.71,3.02 74.61,5.78 77.51,5.78 75.16,7.49 76.06,10.26 73.71,8.55 71.36,10.26 72.26,7.49 69.91,5.78 72.81,5.78"/><polygon points="90.09,3.02 90.99,5.78 93.89,5.78 91.54,7.49 92.44,10.26 90.09,8.55 87.74,10.26 88.64,7.49 86.29,5.78 89.19,5.78"/><polygon points="16.38,10.04 17.28,12.80 20.18,12.80 17.83,14.51 18.73,17.28 16.38,15.57 14.03,17.28 14.93,14.51 12.58,12.80 15.48,12.80"/><polygon points="32.76,10.04 33.66,12.80 36.56,12.80 34.21,14.51 35.11,17.28 32.76,15.57 30.41,17.28 31.31,14.51 28.96,12.80 31.86,12.80"/><polygon points="49.14,10.04 50.04,12.80 52.94,12.80 50.59,14.51 51.49,17.28 49.14,15.57 46.79,17.28 47.69,14.51 45.34,12.80 48.24,12.80"/><polygon points="65.52,10.04 66.42,12.80 69.32,12.80 66.97,14.51 67.87,17.28 65.52,15.57 63.17,17.28 64.07,14.51 61.72,12.80 64.62,12.80"/><polygon points="81.90,10.04 82.80,12.80 85.70,12.80 83.35,14.51 84.25,17.28 81.90,15.57 79.55,17.28 80.45,14.51 78.10,12.80 81.00,12.80"/><polygon points="8.19,17.06 9.09,19.82 11.99,19.82 9.64,21.53 10.54,24.30 8.19,22.59 5.84,24.30 6.74,21.53 4.39,19.82 7.29,19.82"/><polygon points="24.57,17.06 25.47,19.82 28.37,19.82 26.02,21.53 26.92,24.30 24.57,22.59 22.22,24.30 23.12,21.53 20.77,19.82 23.67,19.82"/><polygon points="40.95,17.06 41.85,19.82 44.75,19.82 42.40,21.53 43.30,24.30 40.95,22.59 38.60,24.30 39.50,21.53 37.15,19.82 40.05,19.82"/><polygon points="57.33,17.06 58.23,19.82 61.13,19.82 58.78,21.53 59.68,24.30 57.33,22.59 54.98,24.30 55.88,21.53 53.53,19.82 56.43,19.82"/><polygon points="73.71,17.06 74.61,19.82 77.51,19.82 75.16,21.53 76.06,24.30 73.71,22.59 71.36,24.30 72.26,21.53 69.91,19.82 72.81,19.82"/><polygon points="90.09,17.06 90.99,19.82 93.89,19.82 91.54,21.53 92.44,24.30 90.09,22.59 87.74,24.30 88.64,21.53 86.29,19.82 89.19,19.82"/><polygon points="16.38,24.08 17.28,26.84 20.18,26.84 17.83,28.55 18.73,31.32 16.38,29.61 14.03,31.32 14.93,28.55 12.58,26.84 15.48,26.84"/><polygon points="32.76,24.08 33.66,26.84 36.56,26.84 34.21,28.55 35.11,31.32 32.76,29.61 30.41,31.32 31.31,28.55 28.96,26.84 31.86,26.84"/><polygon points="49.14,24.08 50.04,26.84 52.94,26.84 50.59,28.55 51.49,31.32 49.14,29.61 46.79,31.32 47.69,28.55 45.34,26.84 48.24,26.84"/><polygon points="65.52,24.08 66.42,26.84 69.32,26.84 66.97,28.55 67.87,31.32 65.52,29.61 63.17,31.32 64.07,28.55 61.72,26.84 64.62,26.84"/><polygon points="81.90,24.08 82.80,26.84 85.70,26.84 83.35,28.55 84.25,31.32 81.90,29.61 79.55,31.32 80.45,28.55 78.10,26.84 81.00,26.84"/><polygon points="8.19,31.10 9.09,33.86 11.99,33.86 9.64,35.57 10.54,38.34 8.19,36.63 5.84,38.34 6.74,35.57 4.39,33.86 7.29,33.86"/><polygon points="24.57,31.10 25.47,33.86 28.37,33.86 26.02,35.57 26.92,38.34 24.57,36.63 22.22,38.34 23.12,35.57 20.77,33.86 23.67,33.86"/><polygon points="40.95,31.10 41.85,33.86 44.75,33.86 42.40,35.57 43.30,38.34 40.95,36.63 38.60,38.34 39.50,35.57 37.15,33.86 40.05,33.86"/><polygon points="57.33,31.10 58.23,33.86 61.13,33.86 58.78,35.57 59.68,38.34 57.33,36.63 54.98,38.34 55.88,35.57 53.53,33.86 56.43,33.86"/><polygon points="73.71,31.10 74.61,33.86 77.51,33.86 75.16,35.57 76.06,38.34 73.71,36.63 71.36,38.34 72.26,35.57 69.91,33.86 72.81,33.86"/><polygon points="90.09,31.10 90.99,33.86 93.89,33.86 91.54,35.57 92.44,38.34 90.09,36.63 87.74,38.34 88.64,35.57 86.29,33.86 89.19,33.86"/><polygon points="16.38,38.12 17.28,40.88 20.18,40.88 17.83,42.59 18.73,45.36 16.38,43.65 14.03,45.36 14.93,42.59 12.58,40.88 15.48,40.88"/><polygon points="32.76,38.12 33.66,40.88 36.56,40.88 34.21,42.59 35.11,45.36 32.76,43.65 30.41,45.36 31.31,42.59 28.96,40.88 31.86,40.88"/><polygon points="49.14,38.12 50.04,40.88 52.94,40.88 50.59,42.59 51.49,45.36 49.14,43.65 46.79,45.36 47.69,42.59 45.34,40.88 48.24,40.88"/><polygon points="65.52,38.12 66.42,40.88 69.32,40.88 66.97,42.59 67.87,45.36 65.52,43.65 63.17,45.36 64.07,42.59 61.72,40.88 64.62,40.88"/><polygon points="81.90,38.12 82.80,40.88 85.70,40.88 83.35,42.59 84.25,45.36 81.90,43.65 79.55,45.36 80.45,42.59 78.10,40.88 81.00,40.88"/><polygon points="8.19,45.14 9.09,47.90 11.99,47.90 9.64,49.61 10.54,52.38 8.19,50.67 5.84,52.38 6.74,49.61 4.39,47.90 7.29,47.90"/><polygon points="24.57,45.14 25.47,47.90 28.37,47.90 26.02,49.61 26.92,52.38 24.57,50.67 22.22,52.38 23.12,49.61 20.77,47.90 23.67,47.90"/><polygon points="40.95,45.14 41.85,47.90 44.75,47.90 42.40,49.61 43.30,52.38 40.95,50.67 38.60,52.38 39.50,49.61 37.15,47.90 40.05,47.90"/><polygon points="57.33,45.14 58.23,47.90 61.13,47.90 58.78,49.61 59.68,52.38 57.33,50.67 54.98,52.38 55.88,49.61 53.53,47.90 56.43,47.90"/><polygon points="73.71,45.14 74.61,47.90 77.51,47.90 75.16,49.61 76.06,52.38 73.71,50.67 71.36,52.38 72.26,49.61 69.91,47.90 72.81,47.90"/><polygon points="90.09,45.14 90.99,47.90 93.89,47.90 91.54,49.61 92.44,52.38 90.09,50.67 87.74,52.38 88.64,49.61 86.29,47.90 89.19,47.90"/><polygon points="16.38,52.16 17.28,54.92 20.18,54.92 17.83,56.63 18.73,59.40 16.38,57.69 14.03,59.40 14.93,56.63 12.58,54.92 15.48,54.92"/><polygon points="32.76,52.16 33.66,54.92 36.56,54.92 34.21,56.63 35.11,59.40 32.76,57.69 30.41,59.40 31.31,56.63 28.96,54.92 31.86,54.92"/><polygon points="49.14,52.16 50.04,54.92 52.94,54.92 50.59,56.63 51.49,59.40 49.14,57.69 46.79,59.40 47.69,56.63 45.34,54.92 48.24,54.92"/><polygon points="65.52,52.16 66.42,54.92 69.32,54.92 66.97,56.63 67.87,59.40 65.52,57.69 63.17,59.40 64.07,56.63 61.72,54.92 64.62,54.92"/><polygon points="81.90,52.16 82.80,54.92 85.70,54.92 83.35,56.63 84.25,59.40 81.90,57.69 79.55,59.40 80.45,56.63 78.10,54.92 81.00,54.92"/><polygon points="8.19,59.18 9.09,61.94 11.99,61.94 9.64,63.65 10.54,66.42 8.19,64.71 5.84,66.42 6.74,63.65 4.39,61.94 7.29,61.94"/><polygon points="24.57,59.18 25.47,61.94 28.37,61.94 26.02,63.65 26.92,66.42 24.57,64.71 22.22,66.42 23.12,63.65 20.77,61.94 23.67,61.94"/><polygon points="40.95,59.18 41.85,61.94 44.75,61.94 42.40,63.65 43.30,66.42 40.95,64.71 38.60,66.42 39.50,63.65 37.15,61.94 40.05,61.94"/><polygon points="57.33,59.18 58.23,61.94 61.13,61.94 58.78,63.65 59.68,66.42 57.33,64.71 54.98,66.42 55.88,63.65 53.53,61.94 56.43,61.94"/><polygon points="73.71,59.18 74.61,61.94 77.51,61.94 75.16,63.65 76.06,66.42 73.71,64.71 71.36,66.42 72.26,63.65 69.91,61.94 72.81,61.94"/><polygon points="90.09,59.18 90.99,61.94 93.89,61.94 91.54,63.65 92.44,66.42 90.09,64.71 87.74,66.42 88.64,63.65 86.29,61.94 89.19,61.94"/></g></svg><span>Cyber<em>Patriot</em></span></a>
-    <ul class="navlinks">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">How It Works</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="#contact" class="nav-cta">Start a Project</a>
-    <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <button onclick="openAdminLogin()" title="Owner login" style="background:transparent;border:none;cursor:pointer;color:var(--slate);padding:6px;margin-left:4px;display:flex;align-items:center;transition:color .2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--slate)'">
-      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    </button>
-  </nav>
+<header class="mtop">
+  <a href="#" class="brand"><svg class="brand-flag" aria-hidden="true" viewBox="0 0 247 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="247" height="130" fill="#ffffff"/><g fill="#b22234"><rect y="0.000" width="247" height="10.000"/><rect y="20.000" width="247" height="10.000"/><rect y="40.000" width="247" height="10.000"/><rect y="60.000" width="247" height="10.000"/><rect y="80.000" width="247" height="10.000"/><rect y="100.000" width="247" height="10.000"/><rect y="120.000" width="247" height="10.000"/></g><rect width="98.8" height="70" fill="#3c3b6e"/><g fill="#ffffff"><polygon points="8.19,3.02 9.09,5.78 11.99,5.78 9.64,7.49 10.54,10.26 8.19,8.55 5.84,10.26 6.74,7.49 4.39,5.78 7.29,5.78"/><polygon points="24.57,3.02 25.47,5.78 28.37,5.78 26.02,7.49 26.92,10.26 24.57,8.55 22.22,10.26 23.12,7.49 20.77,5.78 23.67,5.78"/><polygon points="40.95,3.02 41.85,5.78 44.75,5.78 42.40,7.49 43.30,10.26 40.95,8.55 38.60,10.26 39.50,7.49 37.15,5.78 40.05,5.78"/><polygon points="57.33,3.02 58.23,5.78 61.13,5.78 58.78,7.49 59.68,10.26 57.33,8.55 54.98,10.26 55.88,7.49 53.53,5.78 56.43,5.78"/><polygon points="73.71,3.02 74.61,5.78 77.51,5.78 75.16,7.49 76.06,10.26 73.71,8.55 71.36,10.26 72.26,7.49 69.91,5.78 72.81,5.78"/><polygon points="90.09,3.02 90.99,5.78 93.89,5.78 91.54,7.49 92.44,10.26 90.09,8.55 87.74,10.26 88.64,7.49 86.29,5.78 89.19,5.78"/><polygon points="16.38,10.04 17.28,12.80 20.18,12.80 17.83,14.51 18.73,17.28 16.38,15.57 14.03,17.28 14.93,14.51 12.58,12.80 15.48,12.80"/><polygon points="32.76,10.04 33.66,12.80 36.56,12.80 34.21,14.51 35.11,17.28 32.76,15.57 30.41,17.28 31.31,14.51 28.96,12.80 31.86,12.80"/><polygon points="49.14,10.04 50.04,12.80 52.94,12.80 50.59,14.51 51.49,17.28 49.14,15.57 46.79,17.28 47.69,14.51 45.34,12.80 48.24,12.80"/><polygon points="65.52,10.04 66.42,12.80 69.32,12.80 66.97,14.51 67.87,17.28 65.52,15.57 63.17,17.28 64.07,14.51 61.72,12.80 64.62,12.80"/><polygon points="81.90,10.04 82.80,12.80 85.70,12.80 83.35,14.51 84.25,17.28 81.90,15.57 79.55,17.28 80.45,14.51 78.10,12.80 81.00,12.80"/><polygon points="8.19,17.06 9.09,19.82 11.99,19.82 9.64,21.53 10.54,24.30 8.19,22.59 5.84,24.30 6.74,21.53 4.39,19.82 7.29,19.82"/><polygon points="24.57,17.06 25.47,19.82 28.37,19.82 26.02,21.53 26.92,24.30 24.57,22.59 22.22,24.30 23.12,21.53 20.77,19.82 23.67,19.82"/><polygon points="40.95,17.06 41.85,19.82 44.75,19.82 42.40,21.53 43.30,24.30 40.95,22.59 38.60,24.30 39.50,21.53 37.15,19.82 40.05,19.82"/><polygon points="57.33,17.06 58.23,19.82 61.13,19.82 58.78,21.53 59.68,24.30 57.33,22.59 54.98,24.30 55.88,21.53 53.53,19.82 56.43,19.82"/><polygon points="73.71,17.06 74.61,19.82 77.51,19.82 75.16,21.53 76.06,24.30 73.71,22.59 71.36,24.30 72.26,21.53 69.91,19.82 72.81,19.82"/><polygon points="90.09,17.06 90.99,19.82 93.89,19.82 91.54,21.53 92.44,24.30 90.09,22.59 87.74,24.30 88.64,21.53 86.29,19.82 89.19,19.82"/><polygon points="16.38,24.08 17.28,26.84 20.18,26.84 17.83,28.55 18.73,31.32 16.38,29.61 14.03,31.32 14.93,28.55 12.58,26.84 15.48,26.84"/><polygon points="32.76,24.08 33.66,26.84 36.56,26.84 34.21,28.55 35.11,31.32 32.76,29.61 30.41,31.32 31.31,28.55 28.96,26.84 31.86,26.84"/><polygon points="49.14,24.08 50.04,26.84 52.94,26.84 50.59,28.55 51.49,31.32 49.14,29.61 46.79,31.32 47.69,28.55 45.34,26.84 48.24,26.84"/><polygon points="65.52,24.08 66.42,26.84 69.32,26.84 66.97,28.55 67.87,31.32 65.52,29.61 63.17,31.32 64.07,28.55 61.72,26.84 64.62,26.84"/><polygon points="81.90,24.08 82.80,26.84 85.70,26.84 83.35,28.55 84.25,31.32 81.90,29.61 79.55,31.32 80.45,28.55 78.10,26.84 81.00,26.84"/><polygon points="8.19,31.10 9.09,33.86 11.99,33.86 9.64,35.57 10.54,38.34 8.19,36.63 5.84,38.34 6.74,35.57 4.39,33.86 7.29,33.86"/><polygon points="24.57,31.10 25.47,33.86 28.37,33.86 26.02,35.57 26.92,38.34 24.57,36.63 22.22,38.34 23.12,35.57 20.77,33.86 23.67,33.86"/><polygon points="40.95,31.10 41.85,33.86 44.75,33.86 42.40,35.57 43.30,38.34 40.95,36.63 38.60,38.34 39.50,35.57 37.15,33.86 40.05,33.86"/><polygon points="57.33,31.10 58.23,33.86 61.13,33.86 58.78,35.57 59.68,38.34 57.33,36.63 54.98,38.34 55.88,35.57 53.53,33.86 56.43,33.86"/><polygon points="73.71,31.10 74.61,33.86 77.51,33.86 75.16,35.57 76.06,38.34 73.71,36.63 71.36,38.34 72.26,35.57 69.91,33.86 72.81,33.86"/><polygon points="90.09,31.10 90.99,33.86 93.89,33.86 91.54,35.57 92.44,38.34 90.09,36.63 87.74,38.34 88.64,35.57 86.29,33.86 89.19,33.86"/><polygon points="16.38,38.12 17.28,40.88 20.18,40.88 17.83,42.59 18.73,45.36 16.38,43.65 14.03,45.36 14.93,42.59 12.58,40.88 15.48,40.88"/><polygon points="32.76,38.12 33.66,40.88 36.56,40.88 34.21,42.59 35.11,45.36 32.76,43.65 30.41,45.36 31.31,42.59 28.96,40.88 31.86,40.88"/><polygon points="49.14,38.12 50.04,40.88 52.94,40.88 50.59,42.59 51.49,45.36 49.14,43.65 46.79,45.36 47.69,42.59 45.34,40.88 48.24,40.88"/><polygon points="65.52,38.12 66.42,40.88 69.32,40.88 66.97,42.59 67.87,45.36 65.52,43.65 63.17,45.36 64.07,42.59 61.72,40.88 64.62,40.88"/><polygon points="81.90,38.12 82.80,40.88 85.70,40.88 83.35,42.59 84.25,45.36 81.90,43.65 79.55,45.36 80.45,42.59 78.10,40.88 81.00,40.88"/><polygon points="8.19,45.14 9.09,47.90 11.99,47.90 9.64,49.61 10.54,52.38 8.19,50.67 5.84,52.38 6.74,49.61 4.39,47.90 7.29,47.90"/><polygon points="24.57,45.14 25.47,47.90 28.37,47.90 26.02,49.61 26.92,52.38 24.57,50.67 22.22,52.38 23.12,49.61 20.77,47.90 23.67,47.90"/><polygon points="40.95,45.14 41.85,47.90 44.75,47.90 42.40,49.61 43.30,52.38 40.95,50.67 38.60,52.38 39.50,49.61 37.15,47.90 40.05,47.90"/><polygon points="57.33,45.14 58.23,47.90 61.13,47.90 58.78,49.61 59.68,52.38 57.33,50.67 54.98,52.38 55.88,49.61 53.53,47.90 56.43,47.90"/><polygon points="73.71,45.14 74.61,47.90 77.51,47.90 75.16,49.61 76.06,52.38 73.71,50.67 71.36,52.38 72.26,49.61 69.91,47.90 72.81,47.90"/><polygon points="90.09,45.14 90.99,47.90 93.89,47.90 91.54,49.61 92.44,52.38 90.09,50.67 87.74,52.38 88.64,49.61 86.29,47.90 89.19,47.90"/><polygon points="16.38,52.16 17.28,54.92 20.18,54.92 17.83,56.63 18.73,59.40 16.38,57.69 14.03,59.40 14.93,56.63 12.58,54.92 15.48,54.92"/><polygon points="32.76,52.16 33.66,54.92 36.56,54.92 34.21,56.63 35.11,59.40 32.76,57.69 30.41,59.40 31.31,56.63 28.96,54.92 31.86,54.92"/><polygon points="49.14,52.16 50.04,54.92 52.94,54.92 50.59,56.63 51.49,59.40 49.14,57.69 46.79,59.40 47.69,56.63 45.34,54.92 48.24,54.92"/><polygon points="65.52,52.16 66.42,54.92 69.32,54.92 66.97,56.63 67.87,59.40 65.52,57.69 63.17,59.40 64.07,56.63 61.72,54.92 64.62,54.92"/><polygon points="81.90,52.16 82.80,54.92 85.70,54.92 83.35,56.63 84.25,59.40 81.90,57.69 79.55,59.40 80.45,56.63 78.10,54.92 81.00,54.92"/><polygon points="8.19,59.18 9.09,61.94 11.99,61.94 9.64,63.65 10.54,66.42 8.19,64.71 5.84,66.42 6.74,63.65 4.39,61.94 7.29,61.94"/><polygon points="24.57,59.18 25.47,61.94 28.37,61.94 26.02,63.65 26.92,66.42 24.57,64.71 22.22,66.42 23.12,63.65 20.77,61.94 23.67,61.94"/><polygon points="40.95,59.18 41.85,61.94 44.75,61.94 42.40,63.65 43.30,66.42 40.95,64.71 38.60,66.42 39.50,63.65 37.15,61.94 40.05,61.94"/><polygon points="57.33,59.18 58.23,61.94 61.13,61.94 58.78,63.65 59.68,66.42 57.33,64.71 54.98,66.42 55.88,63.65 53.53,61.94 56.43,61.94"/><polygon points="73.71,59.18 74.61,61.94 77.51,61.94 75.16,63.65 76.06,66.42 73.71,64.71 71.36,66.42 72.26,63.65 69.91,61.94 72.81,61.94"/><polygon points="90.09,59.18 90.99,61.94 93.89,61.94 91.54,63.65 92.44,66.42 90.09,64.71 87.74,66.42 88.64,63.65 86.29,61.94 89.19,61.94"/></g></svg><span>Cyber<em>Patriot</em></span></a>
+  <div style="display:flex;align-items:center;gap:4px">
+    <a href="#contact" class="mtop-cta">Get a quote</a>
+    <button class="lock" type="button" onclick="openAdminLogin()" aria-label="Owner login" title="Owner login"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+  </div>
 </header>
+<div class="app">
 
-<!-- MOBILE NAV -->
-<nav class="mobile-nav" id="mobileNav">
-  <a href="#work" onclick="closeMobileNav()">My Work</a>
-  <a href="#process" onclick="closeMobileNav()">How It Works</a>
-  <a href="#contact" onclick="closeMobileNav()">Contact</a>
-  <a href="#contact" onclick="closeMobileNav()" class="m-cta">Start a Project</a>
-</nav>
-
-<!-- ── HERO ── -->
-<div class="hero">
-  <div class="wrap hero-left">
-    <div class="vet-badge" role="note" aria-label="Veteran-owned business">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
-      <span>Veteran-Owned &amp; Operated</span>
+<!-- ── MAIN: watch a website get built ── -->
+<main class="stage" id="stage" aria-labelledby="stageTitle">
+  <div class="stage-top">
+    <div>
+      <div class="stage-eyebrow">Watch it come together</div>
+      <h2 class="stage-title" id="stageTitle">From idea to <em>live website</em></h2>
+      <p class="stage-caption" id="caption" aria-live="polite">Every site starts with a plan.</p>
     </div>
-    <span class="hero-eyebrow">Web Design for Local Businesses</span>
-    <h1>Your business, online and looking <em>its best.</em></h1>
-    <p class="hero-sub">I design and build custom websites for local businesses — shops, studios, restaurants and more. Take a look at what I've made. If you like it, let's make yours.</p>
-    <div class="hero-ctas">
-      <a href="#work" class="btn btn-amber">See My Work</a>
-      <a href="#contact" class="btn btn-ghost">Tell Me About Your Business</a>
-    </div>
+    <button class="play" id="playBtn" type="button" aria-pressed="false">
+      <svg id="playIco" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <span id="playTxt">Pause</span>
+    </button>
   </div>
-</div>
 
-<!-- ── STATS ── -->
-<div class="stats-strip">
-  <div class="stat"><b>5–9</b><span>Day delivery</span></div>
-  <div class="stat"><b>2</b><span>Live client sites</span></div>
-  <div class="stat"><b>100%</b><span>You own the files</span></div>
-  <div class="stat"><b>Monthly</b><span>Optional care plan — hosting &amp; updates</span></div>
-</div>
-
-<!-- ── PORTFOLIO ── -->
-<section id="work">
-  <div class="wrap">
-    <span class="sec-ey">My Work</span>
-    <h2 class="sec-h">Real sites. Click through them.</h2>
-    <p class="sec-p">Websites I've built for real businesses, all live right now. Open any of them, scroll around, try them on your phone.</p>
-    <div class="showcase" aria-roledescription="carousel" aria-label="Website examples">
-      <div class="sc-chrome">
-        <span class="sc-dot" style="background:#ef4444"></span><span class="sc-dot" style="background:#f59e0b"></span><span class="sc-dot" style="background:#10b981"></span>
-        <div class="sc-url" id="scUrl">thinkvisionllc.com</div>
-        <span class="sc-count" id="scCount">1 / 2</span>
-      </div>
-      <div class="sc-track" id="scTrack" tabindex="0">
-
-      <!-- THINKVISION — live client site -->
-      <div class="port-card" data-url="thinkvisionllc.com">
-        <div class="port-img"><img src="work-thinkvision.jpg" alt="ThinkVision Consulting home page: bold headline 'Fuel your pipeline. Accelerate your growth.' over a pink floral photo" loading="lazy"></div>
-        <div class="port-body">
-          <span class="port-industry">Business Consulting · Live Client Site</span>
-          <h3>ThinkVision Consulting</h3>
-          <p>A bold, editorial site for a Florida consulting and creative-media firm, with services, a client logo wall, a photography showcase, key metrics and one-click meeting booking.</p>
-          <a href="https://thinkvisionllc.com" target="_blank" rel="noopener" class="port-link">Visit live site →</a>
+  <div class="stage-main">
+    <div class="bw-wrap" id="bw">
+      <div class="bw" role="img" aria-label="Animation: a website being planned, designed, coded, made mobile-friendly and launched, followed by real client sites">
+        <div class="bw-bar">
+          <i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
+          <div class="bw-url"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h8V8a4 4 0 0 0-8 0v2z"/></svg><span id="url"></span><span class="caret"></span></div>
+        </div>
+        <div class="bw-page">
+          <div class="mk">
+            <div class="blk mk-nav" style="--d:.05s"><div class="logo-blk"></div><div class="nav-links"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div><div class="nav-btn"></div></div>
+            <div class="blk mk-hero" style="--d:.25s">
+              <div>
+                <div class="h-title">Your Business,<br><em>online.</em></div>
+                <div class="bar" style="width:92%;margin-top:14px;--d:.3s"></div>
+                <div class="bar" style="width:70%;margin-top:8px;--d:.35s"></div>
+                <div class="h-btn">Book now</div>
+              </div>
+              <div class="h-art"><div class="sun"></div><div class="hill"></div><div class="hill b"></div></div>
+            </div>
+            <div class="blk mk-cards" style="--d:.45s">
+              <div class="blk mk-card" style="--d:.5s"><div class="ic" style="--d:.5s"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+              <div class="blk mk-card" style="--d:.62s"><div class="ic" style="--d:.62s"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+              <div class="blk mk-card" style="--d:.74s"><div class="ic" style="--d:.74s"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+            </div>
+            <div class="blk mk-foot" style="--d:.86s"></div>
+          </div>
+          <div class="ex e1"><img src="work-thinkvision.jpg" alt=""></div>
+          <div class="ex e2"><img src="work-elevated-ink.jpg" alt=""></div>
+          <div class="ex-cap c1"><b>ThinkVision Consulting</b><span>Live client site</span><a href="https://thinkvisionllc.com" target="_blank" rel="noopener">Visit site →</a></div>
+          <div class="ex-cap c2"><b>Elevated Ink Tattoo Co.</b><span>Live client site</span><a href="https://elevatedinktattooshop.netlify.app" target="_blank" rel="noopener">Visit site →</a></div>
         </div>
       </div>
 
-      <!-- ELEVATED INK — live client site -->
-      <div class="port-card" data-url="elevatedinktattooshop.netlify.app">
-        <div class="port-img"><img src="work-elevated-ink.jpg" alt="Elevated Ink Tattoo Co. home page: ornate Elevated Ink logo and 'Rise Above' headline on a dark background" loading="lazy"></div>
-        <div class="port-body">
-          <span class="port-industry">Tattoo Studio · Live Client Site</span>
-          <h3>Elevated Ink Tattoo Co.</h3>
-          <p>A dark, vintage-inspired site for a Martinsburg tattoo shop, with artist profiles and portfolios, a filterable gallery, a spotlight carousel, an FAQ, and a staff sign-in with scheduler.</p>
-          <a href="https://elevatedinktattooshop.netlify.app" target="_blank" rel="noopener" class="port-link">Visit live site →</a>
-        </div>
+      <div class="code" aria-hidden="true">
+        <div class="code-bar"><b>index.html</b> · styles.css</div>
+        <pre id="code"></pre>
+        <div class="code-prog"><span></span></div>
       </div>
 
+      <div class="phone" aria-hidden="true">
+        <div class="phone-scr"><div class="ph-nav"></div><div class="ph-hero"></div><div class="ph-title"></div><div class="ph-bar"></div><div class="ph-bar" style="width:70%"></div><div class="ph-btn"></div><div class="ph-card"></div><div class="ph-card"></div></div>
+      </div>
 
-      </div>
-      <div class="sc-nav">
-        <button type="button" class="sc-arrow" id="scPrev" aria-label="Previous site"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <div class="sc-pips" id="scPips"></div>
-        <button type="button" class="sc-arrow" id="scNext" aria-label="Next site"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
-      </div>
+      <div class="toast" aria-hidden="true"><span class="ok">✓</span><div>Your site is live!<small>your-business.com</small></div></div>
+      <svg class="spark" style="left:72%;top:30%;--x:-60px;--y:-70px;--d:.1s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
+      <svg class="spark" style="left:80%;top:40%;--x:70px;--y:-50px;--d:.25s;color:#ff5a6b" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
+      <svg class="spark" style="left:60%;top:20%;--x:-30px;--y:-90px;--d:.4s;color:#fff" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
+      <svg class="spark" style="left:88%;top:22%;--x:50px;--y:-80px;--d:.55s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
     </div>
   </div>
-</section>
 
-<script>
-/* Website showcase carousel */
-(function(){
-  var track=document.getElementById('scTrack'); if(!track) return;
-  var slides=[].slice.call(track.querySelectorAll('.port-card'));
-  var pips=document.getElementById('scPips'), url=document.getElementById('scUrl'), count=document.getElementById('scCount');
-  var cur=0;
-  slides.forEach(function(sl){var g=sl.querySelector('.port-img svg'); if(g) g.setAttribute('preserveAspectRatio','xMidYMid slice');});
-  slides.forEach(function(sl,i){
-    var b=document.createElement('button'); b.type='button'; b.className='sc-pip';
-    var name=sl.querySelector('h3'); b.setAttribute('aria-label','Show '+(name?name.textContent:'site '+(i+1)));
-    b.onclick=function(){go(i);}; pips.appendChild(b);
-  });
-  function mark(i){
-    cur=i;
-    [].forEach.call(pips.children,function(p,j){p.classList.toggle('on',j===i);});
-    url.textContent=slides[i].getAttribute('data-url')||'';
-    count.textContent=(i+1)+' / '+slides.length;
-  }
-  function go(i){
-    i=(i+slides.length)%slides.length;
-    track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:'smooth'}); mark(i);
-  }
-  document.getElementById('scPrev').onclick=function(){go(cur-1);};
-  document.getElementById('scNext').onclick=function(){go(cur+1);};
-  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
-  var t; track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){
-    var i=Math.round(track.scrollLeft/track.clientWidth); if(i!==cur) mark(Math.max(0,Math.min(slides.length-1,i)));
-  },80);});
-  mark(0);
-})();
-</script>
+  <nav class="steps-strip" aria-label="Build steps">
+    <button class="chip" type="button" data-p="1"><b>01</b>Plan<i></i></button>
+    <button class="chip" type="button" data-p="2"><b>02</b>Design<i></i></button>
+    <button class="chip" type="button" data-p="3"><b>03</b>Build<i></i></button>
+    <button class="chip" type="button" data-p="4"><b>04</b>Mobile<i></i></button>
+    <button class="chip" type="button" data-p="5"><b>05</b>Launch<i></i></button>
+    <button class="chip" type="button" data-p="6"><b>06</b>Real sites<i></i></button>
+  </nav>
+</main>
 
-<!-- ── PROCESS ── -->
-<section id="process">
-  <div class="wrap">
-    <span class="sec-ey">How It Works</span>
-    <h2 class="sec-h">Three steps. About a week.</h2>
-    <p class="sec-p">No jargon, no drawn-out timelines.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-n">01</div>
-        <h3>Tell me about your business</h3>
-        <p>Fill out the short form below — what you do, who you serve, and the look you want.</p>
-      </div>
-      <div class="step">
-        <div class="step-n">02</div>
-        <h3>I design and build it</h3>
-        <p>You get a preview link, and we tweak it together until every detail feels right.</p>
-      </div>
-      <div class="step">
-        <div class="step-n">03</div>
-        <h3>You go live</h3>
-        <p>The finished site is yours to keep — clean files you own outright, with no lock-in.</p>
-      </div>
+<!-- ── SIDEBAR: how it works + contact ── -->
+<aside class="side" aria-label="About CyberPatriot and contact">
+  <div class="side-in">
+    <div class="side-top">
+      <a href="#" class="brand"><svg class="brand-flag" viewBox="0 0 247 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="247" height="130" fill="#ffffff"/><g fill="#b22234"><rect y="0.000" width="247" height="10.000"/><rect y="20.000" width="247" height="10.000"/><rect y="40.000" width="247" height="10.000"/><rect y="60.000" width="247" height="10.000"/><rect y="80.000" width="247" height="10.000"/><rect y="100.000" width="247" height="10.000"/><rect y="120.000" width="247" height="10.000"/></g><rect width="98.8" height="70" fill="#3c3b6e"/><g fill="#ffffff"><polygon points="8.19,3.02 9.09,5.78 11.99,5.78 9.64,7.49 10.54,10.26 8.19,8.55 5.84,10.26 6.74,7.49 4.39,5.78 7.29,5.78"/><polygon points="24.57,3.02 25.47,5.78 28.37,5.78 26.02,7.49 26.92,10.26 24.57,8.55 22.22,10.26 23.12,7.49 20.77,5.78 23.67,5.78"/><polygon points="40.95,3.02 41.85,5.78 44.75,5.78 42.40,7.49 43.30,10.26 40.95,8.55 38.60,10.26 39.50,7.49 37.15,5.78 40.05,5.78"/><polygon points="57.33,3.02 58.23,5.78 61.13,5.78 58.78,7.49 59.68,10.26 57.33,8.55 54.98,10.26 55.88,7.49 53.53,5.78 56.43,5.78"/><polygon points="73.71,3.02 74.61,5.78 77.51,5.78 75.16,7.49 76.06,10.26 73.71,8.55 71.36,10.26 72.26,7.49 69.91,5.78 72.81,5.78"/><polygon points="90.09,3.02 90.99,5.78 93.89,5.78 91.54,7.49 92.44,10.26 90.09,8.55 87.74,10.26 88.64,7.49 86.29,5.78 89.19,5.78"/><polygon points="16.38,10.04 17.28,12.80 20.18,12.80 17.83,14.51 18.73,17.28 16.38,15.57 14.03,17.28 14.93,14.51 12.58,12.80 15.48,12.80"/><polygon points="32.76,10.04 33.66,12.80 36.56,12.80 34.21,14.51 35.11,17.28 32.76,15.57 30.41,17.28 31.31,14.51 28.96,12.80 31.86,12.80"/><polygon points="49.14,10.04 50.04,12.80 52.94,12.80 50.59,14.51 51.49,17.28 49.14,15.57 46.79,17.28 47.69,14.51 45.34,12.80 48.24,12.80"/><polygon points="65.52,10.04 66.42,12.80 69.32,12.80 66.97,14.51 67.87,17.28 65.52,15.57 63.17,17.28 64.07,14.51 61.72,12.80 64.62,12.80"/><polygon points="81.90,10.04 82.80,12.80 85.70,12.80 83.35,14.51 84.25,17.28 81.90,15.57 79.55,17.28 80.45,14.51 78.10,12.80 81.00,12.80"/><polygon points="8.19,17.06 9.09,19.82 11.99,19.82 9.64,21.53 10.54,24.30 8.19,22.59 5.84,24.30 6.74,21.53 4.39,19.82 7.29,19.82"/><polygon points="24.57,17.06 25.47,19.82 28.37,19.82 26.02,21.53 26.92,24.30 24.57,22.59 22.22,24.30 23.12,21.53 20.77,19.82 23.67,19.82"/><polygon points="40.95,17.06 41.85,19.82 44.75,19.82 42.40,21.53 43.30,24.30 40.95,22.59 38.60,24.30 39.50,21.53 37.15,19.82 40.05,19.82"/><polygon points="57.33,17.06 58.23,19.82 61.13,19.82 58.78,21.53 59.68,24.30 57.33,22.59 54.98,24.30 55.88,21.53 53.53,19.82 56.43,19.82"/><polygon points="73.71,17.06 74.61,19.82 77.51,19.82 75.16,21.53 76.06,24.30 73.71,22.59 71.36,24.30 72.26,21.53 69.91,19.82 72.81,19.82"/><polygon points="90.09,17.06 90.99,19.82 93.89,19.82 91.54,21.53 92.44,24.30 90.09,22.59 87.74,24.30 88.64,21.53 86.29,19.82 89.19,19.82"/><polygon points="16.38,24.08 17.28,26.84 20.18,26.84 17.83,28.55 18.73,31.32 16.38,29.61 14.03,31.32 14.93,28.55 12.58,26.84 15.48,26.84"/><polygon points="32.76,24.08 33.66,26.84 36.56,26.84 34.21,28.55 35.11,31.32 32.76,29.61 30.41,31.32 31.31,28.55 28.96,26.84 31.86,26.84"/><polygon points="49.14,24.08 50.04,26.84 52.94,26.84 50.59,28.55 51.49,31.32 49.14,29.61 46.79,31.32 47.69,28.55 45.34,26.84 48.24,26.84"/><polygon points="65.52,24.08 66.42,26.84 69.32,26.84 66.97,28.55 67.87,31.32 65.52,29.61 63.17,31.32 64.07,28.55 61.72,26.84 64.62,26.84"/><polygon points="81.90,24.08 82.80,26.84 85.70,26.84 83.35,28.55 84.25,31.32 81.90,29.61 79.55,31.32 80.45,28.55 78.10,26.84 81.00,26.84"/><polygon points="8.19,31.10 9.09,33.86 11.99,33.86 9.64,35.57 10.54,38.34 8.19,36.63 5.84,38.34 6.74,35.57 4.39,33.86 7.29,33.86"/><polygon points="24.57,31.10 25.47,33.86 28.37,33.86 26.02,35.57 26.92,38.34 24.57,36.63 22.22,38.34 23.12,35.57 20.77,33.86 23.67,33.86"/><polygon points="40.95,31.10 41.85,33.86 44.75,33.86 42.40,35.57 43.30,38.34 40.95,36.63 38.60,38.34 39.50,35.57 37.15,33.86 40.05,33.86"/><polygon points="57.33,31.10 58.23,33.86 61.13,33.86 58.78,35.57 59.68,38.34 57.33,36.63 54.98,38.34 55.88,35.57 53.53,33.86 56.43,33.86"/><polygon points="73.71,31.10 74.61,33.86 77.51,33.86 75.16,35.57 76.06,38.34 73.71,36.63 71.36,38.34 72.26,35.57 69.91,33.86 72.81,33.86"/><polygon points="90.09,31.10 90.99,33.86 93.89,33.86 91.54,35.57 92.44,38.34 90.09,36.63 87.74,38.34 88.64,35.57 86.29,33.86 89.19,33.86"/><polygon points="16.38,38.12 17.28,40.88 20.18,40.88 17.83,42.59 18.73,45.36 16.38,43.65 14.03,45.36 14.93,42.59 12.58,40.88 15.48,40.88"/><polygon points="32.76,38.12 33.66,40.88 36.56,40.88 34.21,42.59 35.11,45.36 32.76,43.65 30.41,45.36 31.31,42.59 28.96,40.88 31.86,40.88"/><polygon points="49.14,38.12 50.04,40.88 52.94,40.88 50.59,42.59 51.49,45.36 49.14,43.65 46.79,45.36 47.69,42.59 45.34,40.88 48.24,40.88"/><polygon points="65.52,38.12 66.42,40.88 69.32,40.88 66.97,42.59 67.87,45.36 65.52,43.65 63.17,45.36 64.07,42.59 61.72,40.88 64.62,40.88"/><polygon points="81.90,38.12 82.80,40.88 85.70,40.88 83.35,42.59 84.25,45.36 81.90,43.65 79.55,45.36 80.45,42.59 78.10,40.88 81.00,40.88"/><polygon points="8.19,45.14 9.09,47.90 11.99,47.90 9.64,49.61 10.54,52.38 8.19,50.67 5.84,52.38 6.74,49.61 4.39,47.90 7.29,47.90"/><polygon points="24.57,45.14 25.47,47.90 28.37,47.90 26.02,49.61 26.92,52.38 24.57,50.67 22.22,52.38 23.12,49.61 20.77,47.90 23.67,47.90"/><polygon points="40.95,45.14 41.85,47.90 44.75,47.90 42.40,49.61 43.30,52.38 40.95,50.67 38.60,52.38 39.50,49.61 37.15,47.90 40.05,47.90"/><polygon points="57.33,45.14 58.23,47.90 61.13,47.90 58.78,49.61 59.68,52.38 57.33,50.67 54.98,52.38 55.88,49.61 53.53,47.90 56.43,47.90"/><polygon points="73.71,45.14 74.61,47.90 77.51,47.90 75.16,49.61 76.06,52.38 73.71,50.67 71.36,52.38 72.26,49.61 69.91,47.90 72.81,47.90"/><polygon points="90.09,45.14 90.99,47.90 93.89,47.90 91.54,49.61 92.44,52.38 90.09,50.67 87.74,52.38 88.64,49.61 86.29,47.90 89.19,47.90"/><polygon points="16.38,52.16 17.28,54.92 20.18,54.92 17.83,56.63 18.73,59.40 16.38,57.69 14.03,59.40 14.93,56.63 12.58,54.92 15.48,54.92"/><polygon points="32.76,52.16 33.66,54.92 36.56,54.92 34.21,56.63 35.11,59.40 32.76,57.69 30.41,59.40 31.31,56.63 28.96,54.92 31.86,54.92"/><polygon points="49.14,52.16 50.04,54.92 52.94,54.92 50.59,56.63 51.49,59.40 49.14,57.69 46.79,59.40 47.69,56.63 45.34,54.92 48.24,54.92"/><polygon points="65.52,52.16 66.42,54.92 69.32,54.92 66.97,56.63 67.87,59.40 65.52,57.69 63.17,59.40 64.07,56.63 61.72,54.92 64.62,54.92"/><polygon points="81.90,52.16 82.80,54.92 85.70,54.92 83.35,56.63 84.25,59.40 81.90,57.69 79.55,59.40 80.45,56.63 78.10,54.92 81.00,54.92"/><polygon points="8.19,59.18 9.09,61.94 11.99,61.94 9.64,63.65 10.54,66.42 8.19,64.71 5.84,66.42 6.74,63.65 4.39,61.94 7.29,61.94"/><polygon points="24.57,59.18 25.47,61.94 28.37,61.94 26.02,63.65 26.92,66.42 24.57,64.71 22.22,66.42 23.12,63.65 20.77,61.94 23.67,61.94"/><polygon points="40.95,59.18 41.85,61.94 44.75,61.94 42.40,63.65 43.30,66.42 40.95,64.71 38.60,66.42 39.50,63.65 37.15,61.94 40.05,61.94"/><polygon points="57.33,59.18 58.23,61.94 61.13,61.94 58.78,63.65 59.68,66.42 57.33,64.71 54.98,66.42 55.88,63.65 53.53,61.94 56.43,61.94"/><polygon points="73.71,59.18 74.61,61.94 77.51,61.94 75.16,63.65 76.06,66.42 73.71,64.71 71.36,66.42 72.26,63.65 69.91,61.94 72.81,61.94"/><polygon points="90.09,59.18 90.99,61.94 93.89,61.94 91.54,63.65 92.44,66.42 90.09,64.71 87.74,66.42 88.64,63.65 86.29,61.94 89.19,61.94"/></g></svg><span>Cyber<em>Patriot</em></span></a>
+      <button class="lock" type="button" onclick="openAdminLogin()" aria-label="Owner login" title="Owner login">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
     </div>
-  </div>
-</section>
 
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:48px;">
-      <span class="sec-ey">Let's Talk</span>
-      <h2 class="sec-h" style="max-width:none;">Like what you see? Let's build yours.</h2>
-      <p class="sec-p" style="margin:0 auto;">Tell me a little about your business. I'll get back to you within one business day with ideas and next steps — no pressure, no commitment.</p>
+    <div class="vet" role="note"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Veteran-Owned &amp; Operated</div>
+    <h1>Websites built for <em>your</em> business.</h1>
+    <p class="lede">Custom websites for local businesses in Martinsburg, WV and beyond. You tell me what you need, I build it, and it's yours to keep.</p>
+    <div class="facts">
+      <div class="fact"><b>5–9</b><span>days to launch</span></div>
+      <div class="fact"><b>100%</b><span>yours to keep</span></div>
+      <div class="fact"><b>Monthly</b><span>care plan optional</span></div>
     </div>
-    <div class="form-shell">
-      <div class="form-head">
-        <h3>Start your project</h3>
-        <p>Fill this out and I'll be in touch within 24 hours.</p>
+
+    <section class="sec" id="process" aria-labelledby="howH">
+      <h2 class="sec-h" id="howH">How it works</h2>
+      <ol class="how">
+        <li><span class="n">1</span><div><h3>Tell me about your business</h3><p>Fill out the form below: what you do, who you serve, and the look you want.</p></div></li>
+        <li><span class="n">2</span><div><h3>I design and build it</h3><p>You get a preview link, and we fine-tune it together until it feels right.</p></div></li>
+        <li><span class="n">3</span><div><h3>You go live</h3><p>The finished site is yours to keep, with no lock-in. Want me to handle hosting and updates? Add the optional monthly care plan.</p></div></li>
+      </ol>
+      <p class="how-note">Every project gets a free custom quote based on what you need. No pressure, no commitment.</p>
+    </section>
+
+    <section class="sec" id="work" aria-labelledby="workH">
+      <h2 class="sec-h" id="workH">Recent work</h2>
+      <div class="work-links">
+        <a href="https://thinkvisionllc.com" target="_blank" rel="noopener">ThinkVision Consulting <span>Business consulting →</span></a>
+        <a href="https://elevatedinktattooshop.netlify.app" target="_blank" rel="noopener">Elevated Ink Tattoo Co. <span>Tattoo studio →</span></a>
       </div>
-      <form id="contactForm" action="https://formspree.io/f/xgojngea" method="POST">
+    </section>
+
+    <section class="sec" id="contact" aria-labelledby="contactH">
+      <h2 class="sec-h" id="contactH">Start your project</h2>
+      <form id="contactForm" class="form" action="https://formspree.io/f/xgojngea" method="POST">
         <!-- Spam trap: hidden from people, bots fill it in. Formspree also ignores submissions that fill it. -->
         <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="_next" value="https://patrioticwebsites.com/thank-you.html">
-        <div class="form-grid">
-          <div class="field"><label for="c-name">Your Name</label><input type="text" id="c-name" name="name" placeholder="Full name" required></div>
-          <div class="field"><label for="c-email">Email Address</label><input type="email" id="c-email" name="email" placeholder="you@email.com" required></div>
-          <div class="field"><label for="c-biz">Business Name</label><input type="text" id="c-biz" name="business" placeholder="Your business"></div>
-          <div class="field"><label for="c-type">Business Type</label>
+        <div class="row2">
+          <div class="field"><label for="c-name">Your name</label><input type="text" id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="c-biz">Business name</label><input type="text" id="c-biz" name="business" autocomplete="organization"></div>
+        <div class="row2">
+          <div class="field"><label for="c-type">Type of business</label>
             <select id="c-type" name="business_type" onchange="toggleOtherField(this.value)">
-              <option value="">Select your industry…</option>
+              <option value="">Choose one…</option>
               <option>Restaurant / Bar / Café</option>
               <option>Salon / Spa / Barber</option>
               <option>Retail / Boutique</option>
@@ -634,7 +442,6 @@ footer{padding-bottom:0;}
               <option>Other</option>
             </select>
           </div>
-          <div class="field" id="other-type-field" style="display:none;"><label for="c-type-other">Please describe your business</label><input type="text" id="c-type-other" name="business_type_other" placeholder="e.g. Photography studio, law firm, florist…"></div>
           <div class="field"><label for="c-timeline">Timeline</label>
             <select id="c-timeline" name="timeline">
               <option value="">When do you need it?</option>
@@ -645,47 +452,33 @@ footer{padding-bottom:0;}
             </select>
           </div>
         </div>
-        <div class="field" style="margin-bottom:26px;"><label for="c-msg">About Your Business</label><textarea id="c-msg" name="message" placeholder="What do you do, who are your customers, any websites you like the look of, anything that helps me understand your brand…"></textarea></div>
-
-        <!-- Terms agreement -->
-        <label style="display:flex;align-items:flex-start;gap:12px;margin-bottom:22px;cursor:pointer;line-height:1.6;">
-          <input type="checkbox" id="agreeTerms" name="agree_terms" value="Yes — I agree to the Terms of Service and Privacy Policy" required style="width:17px;height:17px;margin-top:3px;accent-color:var(--amber);flex-shrink:0;cursor:pointer;">
-          <span style="font-size:14px;color:var(--slate);">I have read and agree to the <a href="terms-of-service.html" target="_blank" style="color:var(--amber);">Terms of Service</a> and <a href="privacy-policy.html" target="_blank" style="color:var(--amber);">Privacy Policy</a>.</span>
-        </label>
-
-        <!-- Hidden fields — populated by JS on submit for legal record keeping -->
-        <input type="hidden" id="agreedAt"       name="agreed_at"       value="">
-        <input type="hidden" id="termsVersion"   name="terms_version"   value="v1.0 — January 2026">
+        <div class="field" id="other-type-field" style="display:none;"><label for="c-type-other">Describe your business</label><input type="text" id="c-type-other" name="business_type_other" placeholder="e.g. Photography studio, florist…"></div>
+        <div class="field"><label for="c-msg">About your business</label><textarea id="c-msg" name="message" placeholder="What you do, who your customers are, websites you like…"></textarea></div>
+        <label class="agree"><input type="checkbox" id="agreeTerms" name="agree_terms" value="Yes — I agree to the Terms of Service and Privacy Policy" required><span>I agree to the <a href="terms-of-service.html" target="_blank">Terms of Service</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</span></label>
+        <input type="hidden" id="agreedAt" name="agreed_at" value="">
+        <input type="hidden" id="termsVersion" name="terms_version" value="v1.0 — January 2026">
         <input type="hidden" name="agreement_text" value="Submitter confirmed: I have read and agree to the CyberPatriot Terms of Service and Privacy Policy at patrioticwebsites.com">
-
-        <button type="submit" class="btn btn-amber" onclick="stampAgreement()" style="width:100%;text-align:center;padding:16px;font-size:15px;">Send It Over</button>
+        <button type="submit" class="send" onclick="stampAgreement()">Send it over</button>
       </form>
-    </div>
+      <div class="alt">
+        <button type="button" id="quote-btn"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chat instead</span></button>
+        <a href="mailto:cyber1patriot@gmail.com?subject=Website%20inquiry"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email me</a>
+      </div>
+    </section>
   </div>
-</section>
 
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="wrap foot">
-    <a href="#" class="brand">Cyber<em style="color:var(--amber);">Patriot</em></a>
-    <div class="foot-links">
-      <a href="#work">Work</a>
-      <a href="#process">How It Works</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-  <div class="foot-legal">
-    <div class="wrap">
-      <h2 class="foot-legal-h">Legal</h2>
-      <nav class="foot-legal-links" aria-label="Legal">
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-of-service.html">Terms of Service</a>
-        <a href="accessibility.html">Accessibility</a>
-      </nav>
-      <p class="foot-c" style="margin-top:18px;"><span class="foot-vet"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Veteran-Owned Business</span><br>© 2026 CyberPatriot. All rights reserved.</p>
-    </div>
-  </div>
-</footer>
+  <footer class="side-foot">
+    <div class="lg">Legal</div>
+    <nav aria-label="Legal">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+    <div>Veteran-Owned Business · © 2026 CyberPatriot</div>
+  </footer>
+</aside>
+
+</div>
 
 <!-- ── ADMIN LOGIN MODAL ── -->
 <div id="admin-overlay" onclick="if(event.target===this)closeAdminLogin()">
@@ -732,6 +525,129 @@ footer{padding-bottom:0;}
     </div>
   </div>
 </div>
+
+<script>
+/* ── "Watch it come together" animation ── */
+(function(){
+  var stage = document.getElementById('stage');
+  var urlEl = document.getElementById('url');
+  var codeEl = document.getElementById('code');
+  var capEl = document.getElementById('caption');
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var playBtn = document.getElementById('playBtn');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var CODE = [
+    ['<span class="tg">&lt;header</span> <span class="at">class</span>=<span class="st">"nav"</span><span class="tg">&gt;</span>'],
+    ['  <span class="tg">&lt;a</span> <span class="at">class</span>=<span class="st">"btn"</span><span class="tg">&gt;</span>Book now<span class="tg">&lt;/a&gt;</span>'],
+    ['<span class="tg">&lt;/header&gt;</span>'],
+    ['<span class="tg">&lt;h1&gt;</span>Your Business, online.<span class="tg">&lt;/h1&gt;</span>'],
+    [''],
+    ['<span class="pr">.hero</span> { <span class="at">display</span>: grid; }'],
+    ['<span class="pr">.btn</span>  { <span class="at">background</span>: <span class="st">#0e1b33</span>; }'],
+    ['<span class="pr">@media</span> (max-width: 600px) {'],
+    ['  <span class="pr">.hero</span> { <span class="at">grid</span>: 1fr; }  <span style="color:#6b7a94">/* phones */</span>'],
+    ['}']
+  ];
+  var URL1 = 'your-business.com';
+  // phase: [duration ms, caption, url]
+  var PH = [
+    null,
+    [3400, 'Step 1 · Plan: we map out your pages and what each one needs to do.', URL1],
+    [3600, 'Step 2 · Design: your colors, your photos, your brand.', URL1],
+    [4200, 'Step 3 · Build: hand-coded, fast and clean.', URL1],
+    [3200, 'Step 4 · Mobile: it looks sharp on every phone.', URL1],
+    [2800, 'Step 5 · Launch: your website goes live.', URL1],
+    [4600, 'Real sites I’ve built: ThinkVision Consulting.', 'thinkvisionllc.com'],
+    [4600, 'Real sites I’ve built: Elevated Ink Tattoo Co.', 'elevatedinktattooshop.netlify.app']
+  ];
+  var phase = 0, timer = null, typeT = null, playing = !reduce;
+
+  function stripText(html){ var d=document.createElement('div'); d.innerHTML=html; return d.textContent; }
+  function typeUrl(text, instant){
+    clearInterval(typeT);
+    if(instant){ urlEl.textContent = text; return; }
+    var i = 0; urlEl.textContent = '';
+    typeT = setInterval(function(){ i++; urlEl.textContent = text.slice(0,i); if(i>=text.length) clearInterval(typeT); }, 70);
+  }
+  var codeT = null;
+  function typeCode(instant){
+    clearInterval(codeT);
+    if(instant){ codeEl.innerHTML = CODE.map(function(l){return l[0];}).join('\n'); return; }
+    var line = 0, ch = 0; codeEl.innerHTML = '';
+    var done = [];
+    codeT = setInterval(function(){
+      if(line >= CODE.length){ clearInterval(codeT); return; }
+      var full = CODE[line][0], plain = stripText(full);
+      ch += 3;
+      if(ch >= plain.length){ done.push(full); line++; ch = 0; codeEl.innerHTML = done.join('\n'); }
+      else { codeEl.innerHTML = done.concat([plain.slice(0,ch).replace(/</g,'&lt;')]).join('\n'); }
+    }, 30);
+  }
+
+  function setPhase(p, instant){
+    phase = p;
+    for(var i=1;i<=5;i++) stage.classList.toggle('p'+i, p>=i && p<=5 || (p>5 && i<=2));
+    stage.classList.toggle('ex1', p===6);
+    stage.classList.toggle('ex2', p===7);
+    var info = PH[p];
+    capEl.textContent = info[1];
+    if(p===1) typeUrl(info[2], instant);
+    else if(p===6 || p===7) typeUrl(info[2], instant);
+    else urlEl.textContent = info[2];
+    if(p===3) typeCode(instant);
+    else if(p<3) { clearInterval(codeT); codeEl.innerHTML=''; }
+    chips.forEach(function(c){
+      var n = +c.dataset.p, cp = p>=6 ? 6 : p;
+      c.classList.toggle('active', n===cp);
+      c.classList.toggle('done', n<cp);
+      c.style.setProperty('--dur', (p>=6 ? (PH[6][0]+PH[7][0]) : info[0]) + 'ms');
+      if(n===cp && !(p===7)){ var b=c.querySelector('i'); b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }
+    });
+  }
+
+  function schedule(){
+    clearTimeout(timer);
+    if(!playing || !PH[phase]) return;
+    timer = setTimeout(function(){
+      var next = phase >= 7 ? 1 : phase + 1;
+      if(next===1){ stage.className = stage.className.replace(/\b(p\d|ex\d)\b/g,'').trim(); void stage.offsetWidth; }
+      setPhase(next); schedule();
+    }, PH[phase][0]);
+  }
+
+  function setPlaying(on){
+    playing = on;
+    stage.classList.toggle('paused', !on);
+    playBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    document.getElementById('playTxt').textContent = on ? 'Pause' : 'Play';
+    document.getElementById('playIco').innerHTML = on ? '<path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path fill="currentColor" d="M7 4l13 8-13 8z"/>';
+    if(on) schedule(); else clearTimeout(timer);
+  }
+
+  playBtn.addEventListener('click', function(){ setPlaying(!playing); });
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      setPhase(+c.dataset.p, true);
+      setPlaying(false);
+    });
+  });
+
+  // Pause when the animation is off screen (saves battery on phones)
+  if('IntersectionObserver' in window){
+    var wasPlaying = playing;
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting){ wasPlaying = playing; if(playing){ clearTimeout(timer); } }
+        else if(wasPlaying && playing){ schedule(); }
+      });
+    }).observe(stage);
+  }
+
+  if(reduce){ setPhase(5, true); setPlaying(false); }
+  else { setTimeout(function(){ setPhase(1); schedule(); }, 400); }
+})();
+</script>
 
 <script>
 /* ── ADMIN LOGIN (storefront side) ───────────────────
@@ -904,41 +820,13 @@ function stampAgreement(){
   document.getElementById('agreedAt').value = stamp;
 }
 
-/* Hamburger menu */
-function toggleMobileNav(){
-  const nav = document.getElementById('mobileNav');
-  const btn = document.getElementById('navHamburger');
-  const open = nav.classList.toggle('open');
-  btn.querySelectorAll('span')[0].style.transform = open ? 'rotate(45deg) translate(5px,5px)' : '';
-  btn.querySelectorAll('span')[1].style.opacity  = open ? '0' : '1';
-  btn.querySelectorAll('span')[2].style.transform = open ? 'rotate(-45deg) translate(5px,-5px)' : '';
-}
-function closeMobileNav(){
-  document.getElementById('mobileNav').classList.remove('open');
-  document.getElementById('navHamburger').querySelectorAll('span').forEach(s=>{ s.style.transform=''; s.style.opacity='1'; });
-}
-
-
 function toggleOtherField(val){
   const field = document.getElementById('other-type-field');
   const input = document.getElementById('c-type-other');
-  if(val === 'Other'){
-    field.style.display = '';
-    input.required = true;
-    input.focus();
-  } else {
-    field.style.display = 'none';
-    input.required = false;
-    input.value = '';
-  }
+  if(val === 'Other'){ field.style.display = ''; input.required = true; input.focus(); }
+  else { field.style.display = 'none'; input.required = false; input.value = ''; }
 }
 </script>
-
-<!-- ── FLOATING QUOTE BUTTON ── -->
-<button id="quote-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" aria-label="Start a Project">
-  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  <span>Let's Talk</span>
-</button>
 
 <script src="analytics.js" defer></script>
 <script src="chat.js" defer></script>
