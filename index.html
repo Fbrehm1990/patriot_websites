@@ -34,92 +34,138 @@ button{font-family:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* ── LAYOUT ── */
-.app{display:grid;grid-template-columns:minmax(0,1fr) var(--side);min-height:100vh}
+.app{min-height:100vh}
 
 /* ── STAGE (animated build) ── */
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;color:#fff;display:flex;flex-direction:column;
-  background:linear-gradient(180deg,rgba(7,15,30,.86),rgba(7,15,30,.93)),url('flag-bg.jpg') center/cover;}
-.stage::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px}
+.stage{position:relative;height:100vh;height:100dvh;min-height:560px;overflow:hidden;color:#fff;display:flex;flex-direction:column;background:#070f1e url('flag-bg.jpg') center/cover}
+.flag{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(7,15,30,.62) 0%,rgba(7,15,30,.8) 60%,rgba(7,15,30,.92) 100%)}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px}
 .stage-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:28px 36px 0}
 .stage-eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .stage-title{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.15;margin-top:6px}
 .stage-title em{color:var(--pink)}
-.stage-caption{font-size:15px;color:#c9d2e2;margin-top:6px;min-height:24px}
+.stage-caption{font-size:15px;color:#dbe2ee;margin-top:6px;min-height:24px;transition:opacity .3s}
+.stage-caption.swap{opacity:0}
 .play{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;
-  font-size:13px;font-weight:700;padding:10px 14px;min-height:44px;cursor:pointer}
+  font-size:13px;font-weight:700;padding:10px 14px;min-height:44px;cursor:pointer;backdrop-filter:blur(4px)}
 .play:hover{background:rgba(255,255,255,.16)}
-.stage-main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:24px 70px 20px;min-height:0}
+.stage-main{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:22px 64px 18px;min-height:0;perspective:1600px}
 
 /* browser window */
-.bw-wrap{position:relative;width:min(860px,100%);}
-.bw{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);color:var(--navy)}
-.bw-bar{height:42px;background:#1b2440;display:flex;align-items:center;gap:8px;padding:0 14px}
+.bw-wrap{position:relative;width:min(1060px,100%,calc((100vh - 360px) * 1.6));transform:rotateX(3deg);transform-style:preserve-3d;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotateX(3deg) translateY(0)}50%{transform:rotateX(1deg) translateY(-8px)}}
+.bw{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14);color:var(--navy)}
+.bw-bar{height:40px;background:#1b2440;display:flex;align-items:center;gap:8px;padding:0 14px}
 .bw-bar i{width:11px;height:11px;border-radius:50%;display:block}
 .bw-url{margin-left:12px;flex:1;height:26px;border-radius:13px;background:rgba(255,255,255,.12);color:#e6ecf8;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;padding:0 14px;overflow:hidden;white-space:nowrap}
 .bw-url svg{flex-shrink:0;opacity:.7}
-.caret{display:inline-block;width:2px;height:14px;background:#fff;margin-left:1px;animation:blink 1s steps(1) infinite}
+.bw-url .path{color:var(--gold)}
+.bw-page{position:relative;aspect-ratio:16/10;background:#fff;overflow:hidden;container-type:inline-size}
+
+/* builder: pages panel + canvas */
+.bld{position:absolute;inset:0;display:grid;grid-template-columns:20% 1fr;transition:grid-template-columns .8s cubic-bezier(.65,0,.35,1)}
+.live .bld{grid-template-columns:0% 1fr}
+.panel{background:#111a2e;color:#c9d2e2;padding:5% 7%;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;gap:2.4cqw}
+.panel-h{font-size:1.15cqw;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8b9bb4}
+.plist{display:flex;flex-direction:column;gap:.8cqw}
+.pl{display:flex;align-items:center;gap:.8cqw;font-size:1.35cqw;font-weight:700;padding:.7cqw .9cqw;border-radius:.6cqw;color:#e6ecf8;
+  max-height:0;opacity:0;transform:translateX(-12px);transition:max-height .45s,opacity .45s,transform .55s cubic-bezier(.34,1.56,.64,1),background .3s;overflow:hidden}
+.pl svg{width:1.4cqw;height:1.4cqw;flex-shrink:0;opacity:.8}
+.pl.in{max-height:4cqw;opacity:1;transform:none}
+.pl.cur{background:rgba(178,34,52,.9)}
+.add{display:flex;align-items:center;justify-content:center;gap:.6cqw;border:1px dashed #3b4d78;border-radius:.6cqw;padding:.8cqw;font-size:1.25cqw;font-weight:800;color:#fff;transition:background .2s,transform .2s}
+.add.press{background:rgba(255,255,255,.14);transform:scale(.94)}
+
+.cnv{position:relative;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.snav{flex-shrink:0;height:9%;background:var(--navy);display:flex;align-items:center;gap:2cqw;padding:0 3%;transform:translateY(-100%);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.has-nav .snav{transform:none}
+.slogo{display:flex;align-items:center;gap:.7cqw;color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:1.6cqw;margin-right:auto;white-space:nowrap}
+.slogo i{width:1.8cqw;height:1.8cqw;border-radius:.4cqw;background:var(--red);display:block}
+.sl{font-size:1.2cqw;font-weight:700;color:#c9d2e2;opacity:0;transform:translateY(-6px);transition:all .45s cubic-bezier(.34,1.56,.64,1);position:relative;white-space:nowrap}
+.sl.in{opacity:1;transform:none}
+.sl.cur{color:#fff}
+.sl.cur::after{content:"";position:absolute;left:0;right:0;bottom:-.6cqw;height:.25cqw;background:var(--gold)}
+.pages{position:relative;flex:1}
+.pg{position:absolute;inset:0;padding:3.2% 4%;transform:translateX(105%);transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .75s}
+.pg.on{transform:none}
+.pg.gone{transform:translateX(-35%);opacity:0}
+
+/* blank page */
+.blank{position:absolute;inset:6%;border:.2cqw dashed #c7cfdc;border-radius:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;color:#8b9bb4;
+  font-size:1.6cqw;font-weight:700;transition:opacity .5s,transform .5s}
+.blank b{font-family:'Fraunces',serif;font-size:2.6cqw;color:#4a5568}
+.blank .cr{display:inline-block;width:.25cqw;height:2.4cqw;background:var(--navy);vertical-align:middle;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.bw-page{position:relative;aspect-ratio:16/10;background:#fff;overflow:hidden}
+.has-nav .blank{opacity:0;transform:scale(.96)}
 
-/* mock site being built */
-.mk{position:absolute;inset:0;display:flex;flex-direction:column;gap:3.2%;padding:3% 4%;transition:opacity .6s}
-.blk{position:relative;border:2px dashed transparent;border-radius:6px;transition:all .55s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s);opacity:0;transform:translateY(10px)}
-.mk-nav{height:9%;display:flex;align-items:center;justify-content:space-between;padding:0 3%}
-.mk-hero{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:4%;padding:4%;align-items:center}
-.mk-cards{height:22%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;border:none !important;background:none !important;padding:0}
-.mk-card{display:flex;flex-direction:column;justify-content:center;gap:10%;padding:0 8%}
-.bar{height:9px;border-radius:5px;background:#e3e8f0;transition:all .5s;transition-delay:var(--d,0s)}
-.logo-blk{width:16%;height:46%;border-radius:4px;background:#e3e8f0;transition:all .5s}
-.nav-links{display:flex;gap:10px;align-items:center}
-.nav-links .bar{width:42px;height:7px}
-.nav-btn{width:70px;height:22px;border-radius:4px;background:#e3e8f0;transition:all .5s}
-.h-title{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(16px,2.6vw,34px);line-height:1.05;color:transparent;background:#e3e8f0;border-radius:6px;transition:all .5s;transition-delay:.1s}
-.h-btn{display:inline-block;margin-top:14px;font-size:clamp(9px,.9vw,13px);font-weight:800;padding:9px 16px;border-radius:5px;color:transparent;background:#e3e8f0;transform:scale(.9);transition:all .45s cubic-bezier(.3,1.6,.5,1);transition-delay:.35s}
-.h-art{height:88%;border-radius:10px;background:#eef1f6;position:relative;overflow:hidden;transition:all .6s;transition-delay:.2s}
-.h-art .sun{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;left:31%;top:18%;background:#fff;opacity:0;transform:scale(.6);transition:all .7s;transition-delay:.45s}
-.h-art .hill{position:absolute;left:-10%;right:-10%;bottom:-30%;height:65%;border-radius:50%;opacity:0;transition:all .7s;transition-delay:.55s}
-.h-art .hill.b{left:30%;right:-40%;bottom:-38%;height:70%;transition-delay:.65s}
-.ic{width:22px;height:22px;border-radius:50%;background:#e3e8f0;transition:all .5s;transition-delay:var(--d,0s)}
+/* items that drop in */
+.it{opacity:0}
+.pg.on .it{animation:drop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0s)}
+.pg.gone .it{opacity:1}
+@keyframes drop{from{opacity:0;transform:translateY(2.2cqw) scale(.96)}to{opacity:1;transform:none}}
+.pg.on .grow{animation:grow .9s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes grow{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.bar{height:.85cqw;border-radius:.5cqw;background:#dde3ec}
+.ttl{font-family:'Fraunces',serif;font-weight:800;color:var(--navy);line-height:1.05}
+.ttl em{color:var(--red);font-style:italic}
+.btn-s{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:1.15cqw;padding:.9cqw 1.6cqw;border-radius:.5cqw}
+.eyb{font-size:1cqw;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
 
-/* phase: wireframe outlines appear */
-.p1 .blk{opacity:1;transform:none;border-color:#9fb0cc}
-/* phase: design fills it in */
-.p2 .blk{border-color:transparent}
-.p2 .mk-nav{background:var(--navy)}
-.p2 .logo-blk{background:var(--red)}
-.p2 .nav-links .bar{background:rgba(255,255,255,.55)}
-.p2 .nav-btn{background:var(--red)}
-.p2 .mk-hero{background:linear-gradient(120deg,#fdf3e7,#f7e1e4)}
-.p2 .h-title{background:transparent;color:var(--navy)}
-.p2 .h-title em{color:var(--red);font-style:italic}
-.p2 .mk-hero .bar{background:#c9cfda}
-.p2 .h-btn{background:var(--navy);color:#fff;transform:none}
-.p2 .h-art{background:linear-gradient(180deg,#ffb07a 0%,#ff7a6b 55%,#b22234 100%)}
-.p2 .h-art .sun{opacity:.95;transform:none;background:#fff3c4}
-.p2 .h-art .hill{opacity:1;background:#0e1b33}
-.p2 .h-art .hill.b{background:#25407a}
-.p2 .mk-card{background:#f5f7fb;border:1px solid #e3e8f0}
-.p2 .ic{background:var(--red)}
-.p2 .mk-card:nth-child(2) .ic{background:var(--navy)}
-.p2 .mk-card:nth-child(3) .ic{background:#d4a73a}
-.p2 .mk-foot{background:var(--navy)}
-.mk-foot{height:5%}
+/* home */
+.home{display:flex;flex-direction:column;gap:4%}
+.hero{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center;background:linear-gradient(120deg,#fdf3e7,#f7e1e4);border-radius:1cqw;padding:3.5%}
+.hero .ttl{font-size:3.6cqw}
+.art{height:92%;border-radius:1cqw;position:relative;overflow:hidden;background:linear-gradient(180deg,#ffb07a 0%,#ff7a6b 55%,#b22234 100%)}
+.art .sun{position:absolute;width:36%;aspect-ratio:1;border-radius:50%;left:32%;top:16%;background:#fff3c4;animation:rise 6s ease-in-out infinite}
+@keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+.art .hill{position:absolute;left:-10%;right:-10%;bottom:-30%;height:65%;border-radius:50%;background:var(--navy)}
+.art .hill.b{left:30%;right:-40%;bottom:-38%;height:70%;background:#25407a}
+.cards3{height:24%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%}
+.card{background:#f5f7fb;border:1px solid #e3e8f0;border-radius:.8cqw;display:flex;flex-direction:column;justify-content:center;gap:.8cqw;padding:0 8%}
+.ic{width:2.4cqw;height:2.4cqw;border-radius:50%}
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.2fr;gap:5%;align-items:center}
+.portrait{height:86%;border-radius:1cqw;background:linear-gradient(160deg,#25407a,#0e1b33);position:relative;overflow:hidden}
+.portrait .head{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;left:35%;top:22%;background:#f3d27a}
+.portrait .body{position:absolute;width:70%;height:42%;left:15%;bottom:-8%;border-radius:50% 50% 0 0;background:#b22234}
+.about .ttl{font-size:3.2cqw;margin:1cqw 0 1.6cqw}
+.chips3{display:flex;gap:1cqw;margin-top:2cqw}
+.chips3 span{flex:1;height:5cqw;border-radius:.8cqw;background:#f5f7fb;border:1px solid #e3e8f0;display:flex;align-items:center;justify-content:center}
+.chips3 span i{width:40%;height:.8cqw;border-radius:.4cqw;background:#c9cfda}
+/* services */
+.services .ttl{font-size:3cqw;margin:.6cqw 0 2.2cqw}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.tile{border:1px solid #e3e8f0;border-radius:1cqw;padding:1.8cqw;display:flex;flex-direction:column;gap:1cqw;background:#fff;box-shadow:0 .6cqw 1.6cqw rgba(14,27,51,.06)}
+.tile .sq{width:3cqw;height:3cqw;border-radius:.7cqw}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:stretch}
+.contact .ttl{font-size:3cqw;margin:.6cqw 0 1.8cqw}
+.inp{height:3.2cqw;border:1px solid #c9d1de;border-radius:.5cqw;margin-bottom:1.1cqw;position:relative;overflow:hidden}
+.inp.tall{height:7cqw}
+.inp::after{content:"";position:absolute;left:1cqw;top:50%;width:35%;height:.7cqw;border-radius:.4cqw;background:#e3e8f0;transform:translateY(-50%)}
+.inp.tall::after{top:1.6cqw;transform:none}
+.map{border-radius:1cqw;position:relative;overflow:hidden;background:#e8eef6;
+  background-image:linear-gradient(#d3dceb 1px,transparent 1px),linear-gradient(90deg,#d3dceb 1px,transparent 1px);background-size:3cqw 3cqw}
+.map .road{position:absolute;left:-10%;right:-10%;top:55%;height:1.6cqw;background:#fff;transform:rotate(-14deg)}
+.map .road.v{top:-10%;bottom:-10%;left:40%;right:auto;width:1.4cqw;height:auto;transform:rotate(8deg)}
+.pin{position:absolute;left:46%;top:34%;width:3.4cqw;height:3.4cqw;border-radius:50% 50% 50% 0;background:var(--red);transform:rotate(-45deg);box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.25)}
+.pg.on .pin{animation:pinDrop .8s cubic-bezier(.34,1.56,.64,1) both .9s}
+@keyframes pinDrop{from{transform:translateY(-6cqw) rotate(-45deg);opacity:0}to{transform:rotate(-45deg);opacity:1}}
+.pin::after{content:"";position:absolute;width:40%;height:40%;left:30%;top:30%;border-radius:50%;background:#fff}
 
-/* code editor */
-.code{position:absolute;left:-46px;bottom:-34px;width:min(360px,48%);background:#0b1220;border:1px solid #24314f;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.6);
-  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.6;color:#c9d2e2;opacity:0;transform:translateY(24px) scale(.96);transition:all .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
-.code-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #1d2a45;font-size:11.5px;color:#8b9bb4}
-.code-bar b{color:#fff;font-weight:700}
-.code pre{margin:0;padding:12px 14px 14px;white-space:pre-wrap;min-height:170px;font:inherit}
-.code .tg{color:#ff7a8a}.code .at{color:#f3d27a}.code .st{color:#7fd6a3}.code .pr{color:#7cc4ff}
-.code-prog{height:3px;background:#1d2a45}.code-prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 3.6s linear}
-.p3 .code{opacity:1;transform:none}
-.p3 .code-prog span{width:100%}
+/* cursor */
+.cur-ptr{position:absolute;z-index:6;width:2.6cqw;left:60%;top:60%;transition:left .75s cubic-bezier(.65,0,.35,1),top .75s cubic-bezier(.65,0,.35,1),opacity .4s;pointer-events:none;filter:drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.35))}
+.cur-ptr.hide{opacity:0}
+.ripple{position:absolute;z-index:5;width:4cqw;height:4cqw;margin:-2cqw 0 0 -2cqw;border-radius:50%;border:.3cqw solid var(--gold);opacity:0;pointer-events:none}
+.ripple.go{animation:rip .6s ease-out}
+@keyframes rip{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
 
-/* phone */
-.phone{position:absolute;right:-40px;bottom:-46px;width:min(170px,24%);background:#05080f;border-radius:28px;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px #2b3550;
-  opacity:0;transform:translateY(40px) rotate(6deg);transition:all .7s cubic-bezier(.2,.8,.2,1);z-index:3}
+/* phone + launch */
+.phone{position:absolute;right:-44px;bottom:-46px;width:min(168px,22%);background:#05080f;border-radius:28px;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px #2b3550;
+  opacity:0;transform:translateY(60px) rotate(10deg);transition:all .9s cubic-bezier(.34,1.56,.64,1);z-index:4}
 .phone-scr{border-radius:21px;overflow:hidden;background:#fff;aspect-ratio:9/18.5;display:flex;flex-direction:column;gap:6px;padding:16px 8px 8px;position:relative}
 .phone-scr::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:10px;border-radius:6px;background:#05080f}
 .ph-nav{height:16px;border-radius:3px;background:var(--navy)}
@@ -128,27 +174,25 @@ button{font-family:inherit}
 .ph-title{height:10px;width:75%;border-radius:3px;background:var(--navy)}
 .ph-bar{height:6px;width:90%;border-radius:3px;background:#d5dbe5}
 .ph-btn{height:16px;width:55%;border-radius:4px;background:var(--red)}
-.ph-card{height:34px;border-radius:5px;background:#f5f7fb;border:1px solid #e3e8f0}
-.p4 .phone{opacity:1;transform:rotate(4deg)}
-
-/* launch */
-.toast{position:absolute;top:58px;right:-24px;z-index:4;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:12px;padding:12px 16px;
-  font-weight:800;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(-12px) scale(.9);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+.ph-card{height:30px;border-radius:5px;background:#f5f7fb;border:1px solid #e3e8f0}
+.live .phone{opacity:1;transform:rotate(4deg)}
+.toast{position:absolute;top:54px;right:-26px;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:12px;padding:12px 16px;
+  font-weight:800;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(-14px) scale(.85);transition:all .6s cubic-bezier(.34,1.56,.64,1) .5s}
 .toast .ok{width:26px;height:26px;border-radius:50%;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 .toast small{display:block;font-weight:600;color:var(--slate);font-size:12px}
-.p5 .toast{opacity:1;transform:none}
-.spark{position:absolute;z-index:4;width:14px;height:14px;color:var(--gold);opacity:0;pointer-events:none}
-.p5 .spark{animation:pop 1.6s ease-out forwards;animation-delay:var(--d,0s)}
-@keyframes pop{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(160deg)}}
+.live .toast{opacity:1;transform:none}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible}
+.confetti i{position:absolute;top:30%;width:9px;height:14px;border-radius:2px;opacity:0}
+.live .confetti i{animation:conf 1.8s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d)}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 
 /* real examples */
-.ex{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:#fff}
+.ex{position:absolute;inset:0;z-index:3;opacity:0;transform:scale(1.04);transition:opacity .8s,transform 1.2s cubic-bezier(.2,.8,.2,1);background:#fff}
 .ex img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.ex1 .ex.e1,.ex2 .ex.e2{opacity:1}
-.ex1 .mk,.ex2 .mk{opacity:0}
-.ex1 .code,.ex2 .code,.ex1 .phone,.ex2 .phone,.ex1 .toast,.ex2 .toast{opacity:0 !important;transform:translateY(20px) !important}
-.ex-cap{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(10,20,38,.88);color:#fff;border-radius:10px;padding:10px 14px;
-  font-size:13px;opacity:0;transform:translateY(10px);transition:all .5s;pointer-events:none}
+.ex1 .ex.e1,.ex2 .ex.e2{opacity:1;transform:none}
+.ex1 .phone,.ex2 .phone,.ex1 .toast,.ex2 .toast{opacity:0 !important;transition-delay:0s !important}
+.ex-cap{position:absolute;left:16px;bottom:16px;z-index:4;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(10,20,38,.9);color:#fff;border-radius:10px;padding:10px 14px;
+  font-size:13px;opacity:0;transform:translateY(10px);transition:all .5s .3s;pointer-events:none}
 .ex-cap b{font-size:14px}
 .ex-cap span{color:#c9d2e2}
 .ex-cap a{color:var(--gold);font-weight:800;text-decoration:none;padding:4px 0}
@@ -157,8 +201,8 @@ button{font-family:inherit}
 
 /* steps strip */
 .steps-strip{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 36px 26px}
-.chip{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#c9d2e2;font-size:13px;font-weight:700;
-  padding:10px 16px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip{position:relative;overflow:hidden;background:rgba(10,20,38,.55);border:1px solid rgba(255,255,255,.2);color:#c9d2e2;font-size:13px;font-weight:700;
+  padding:10px 15px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px)}
 .chip b{font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b9bb4}
 .chip:hover{border-color:rgba(255,255,255,.45);color:#fff}
 .chip.done{color:#fff}
@@ -170,8 +214,23 @@ button{font-family:inherit}
 .paused .chip.active i{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
 
+
 /* ── SIDEBAR ── */
-.side{background:#fff;min-height:100vh;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.side{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(var(--side),100vw);background:#fff;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
+  transform:translateX(102%);visibility:hidden;transition:transform .55s cubic-bezier(.65,0,.35,1),visibility 0s linear .55s;box-shadow:-30px 0 80px rgba(0,0,0,.45)}
+.side-open .side{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.65,0,.35,1),visibility 0s}
+.side-open{overflow:hidden}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(5,10,22,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .45s}
+.side-open .scrim{opacity:1;pointer-events:auto}
+.side-x{background:none;border:1px solid var(--line);color:var(--navy);width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.side-x:hover{border-color:var(--navy);background:var(--bg2)}
+/* top-right buttons on the stage */
+.top-actions{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.more{display:inline-flex;align-items:center;gap:10px;background:var(--red);border:1px solid var(--red);color:#fff;font-size:14px;font-weight:800;letter-spacing:.02em;
+  padding:10px 18px;min-height:44px;cursor:pointer;box-shadow:0 10px 26px rgba(178,34,52,.4);transition:background .2s,transform .2s}
+.more:hover{background:var(--red2);transform:translateY(-1px)}
+.sbrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:#fff;margin-bottom:14px}
+.sbrand em{color:var(--pink);font-style:italic}
 .side-in{padding:30px 34px 0;flex:1}
 .side-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--navy)}
@@ -181,8 +240,8 @@ button{font-family:inherit}
 .lock:hover{color:var(--red)}
 .vet{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 12px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .vet svg{color:var(--pink)}
-.side h1{font-family:'Fraunces',serif;font-weight:700;font-size:31px;line-height:1.15;margin-top:16px}
-.side h1 em{color:var(--red)}
+.side .side-title{font-family:'Fraunces',serif;font-weight:700;font-size:31px;line-height:1.15;margin-top:16px}
+.side .side-title em{color:var(--red)}
 .lede{font-size:15.5px;color:var(--slate);margin-top:10px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
 .fact{background:var(--bg2);border:1px solid var(--line);padding:10px 10px 9px;text-align:center}
@@ -225,44 +284,45 @@ button{font-family:inherit}
 .side-foot nav a{padding:4px 0;color:var(--slate)}
 .side-foot nav a:hover{color:var(--navy)}
 
-.mtop{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
-.mtop .brand{font-size:20px}
-.mtop-cta{background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:800;padding:11px 14px;min-height:44px;display:inline-flex;align-items:center}
 /* ── PHONE / TABLET ── */
 @media (max-width:1100px){
-  :root{--side:400px}
+  :root{--side:420px}
   .stage-main{padding:20px 48px 16px}
-  .code{left:-20px}.phone{right:-18px}
+  .phone{right:-18px}
 }
 @media (max-width:900px){
-  .app{display:block}
-  .stage{position:relative;height:auto;min-height:0}
-  .stage-top{padding:20px 18px 0}
-  .stage-main{padding:22px 28px 40px}
-  .code{left:-8px;bottom:-44px;width:56%;font-size:8.5px;line-height:1.5}
-  .code-bar{padding:6px 9px;font-size:9.5px}
-  .code pre{min-height:0;max-height:92px;overflow:hidden;padding:7px 9px}
-  .mtop{display:flex}
-  .side-top{display:none}
-  .stage-main{padding-bottom:56px}
+  .stage{height:auto;min-height:100vh;min-height:100dvh}
+  .stage-top{flex-direction:column;padding:16px 16px 0;gap:4px}
+  .top-actions{position:absolute;top:12px;right:12px}
+  .sbrand{font-size:19px;margin-bottom:12px;min-height:44px}
+  .play span{display:none}
+  .play{padding:10px 13px}
+  .more{padding:10px 14px;font-size:13.5px}
+  .stage-main{padding:20px 22px 52px}
+  .bw-wrap{width:100%}
+  .bw-bar{height:30px;padding:0 10px;gap:6px}
+  .bw-bar i{width:8px;height:8px}
+  .bw-url{height:20px;font-size:10.5px;margin-left:6px;padding:0 10px}
   .phone{right:-10px;bottom:-38px;width:28%;border-radius:20px;padding:5px}
   .phone-scr{border-radius:16px;padding:12px 5px 5px;gap:4px}
-  .toast{right:-6px;top:50px;font-size:12px;padding:9px 12px}
-  .steps-strip{padding:10px 12px 20px;gap:6px}
-  .chip{padding:8px 11px;font-size:12px}
-  .side{min-height:0;border-left:none}
-  .side-in{padding:26px 18px 0}
+  .toast{right:-6px;top:40px;font-size:12px;padding:9px 12px}
+  .toast small{font-size:11px}
+  .steps-strip{padding:6px 10px 20px;gap:6px}
+  .chip{padding:8px 10px;font-size:12px}
+  .side-in{padding:20px 18px 0}
   .side-foot{padding:20px 18px 26px}
   .ex-cap{left:8px;right:8px;bottom:8px;font-size:12px;padding:8px 10px}
 }
 @media (max-width:420px){
   .row2{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr 1fr}
-  .side h1{font-size:27px}
+  .side .side-title{font-size:27px}
+  .more span{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
-  .caret{display:none}
+  .bw-wrap{animation:none}
+  .blank .cr{animation:none}
 }
 
 /* admin modal (owner login) */
@@ -297,55 +357,117 @@ button{font-family:inherit}
 </head>
 <body>
 
-<header class="mtop">
-  <a href="#" class="brand"><svg class="brand-flag" aria-hidden="true" viewBox="0 0 247 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="247" height="130" fill="#ffffff"/><g fill="#b22234"><rect y="0.000" width="247" height="10.000"/><rect y="20.000" width="247" height="10.000"/><rect y="40.000" width="247" height="10.000"/><rect y="60.000" width="247" height="10.000"/><rect y="80.000" width="247" height="10.000"/><rect y="100.000" width="247" height="10.000"/><rect y="120.000" width="247" height="10.000"/></g><rect width="98.8" height="70" fill="#3c3b6e"/><g fill="#ffffff"><polygon points="8.19,3.02 9.09,5.78 11.99,5.78 9.64,7.49 10.54,10.26 8.19,8.55 5.84,10.26 6.74,7.49 4.39,5.78 7.29,5.78"/><polygon points="24.57,3.02 25.47,5.78 28.37,5.78 26.02,7.49 26.92,10.26 24.57,8.55 22.22,10.26 23.12,7.49 20.77,5.78 23.67,5.78"/><polygon points="40.95,3.02 41.85,5.78 44.75,5.78 42.40,7.49 43.30,10.26 40.95,8.55 38.60,10.26 39.50,7.49 37.15,5.78 40.05,5.78"/><polygon points="57.33,3.02 58.23,5.78 61.13,5.78 58.78,7.49 59.68,10.26 57.33,8.55 54.98,10.26 55.88,7.49 53.53,5.78 56.43,5.78"/><polygon points="73.71,3.02 74.61,5.78 77.51,5.78 75.16,7.49 76.06,10.26 73.71,8.55 71.36,10.26 72.26,7.49 69.91,5.78 72.81,5.78"/><polygon points="90.09,3.02 90.99,5.78 93.89,5.78 91.54,7.49 92.44,10.26 90.09,8.55 87.74,10.26 88.64,7.49 86.29,5.78 89.19,5.78"/><polygon points="16.38,10.04 17.28,12.80 20.18,12.80 17.83,14.51 18.73,17.28 16.38,15.57 14.03,17.28 14.93,14.51 12.58,12.80 15.48,12.80"/><polygon points="32.76,10.04 33.66,12.80 36.56,12.80 34.21,14.51 35.11,17.28 32.76,15.57 30.41,17.28 31.31,14.51 28.96,12.80 31.86,12.80"/><polygon points="49.14,10.04 50.04,12.80 52.94,12.80 50.59,14.51 51.49,17.28 49.14,15.57 46.79,17.28 47.69,14.51 45.34,12.80 48.24,12.80"/><polygon points="65.52,10.04 66.42,12.80 69.32,12.80 66.97,14.51 67.87,17.28 65.52,15.57 63.17,17.28 64.07,14.51 61.72,12.80 64.62,12.80"/><polygon points="81.90,10.04 82.80,12.80 85.70,12.80 83.35,14.51 84.25,17.28 81.90,15.57 79.55,17.28 80.45,14.51 78.10,12.80 81.00,12.80"/><polygon points="8.19,17.06 9.09,19.82 11.99,19.82 9.64,21.53 10.54,24.30 8.19,22.59 5.84,24.30 6.74,21.53 4.39,19.82 7.29,19.82"/><polygon points="24.57,17.06 25.47,19.82 28.37,19.82 26.02,21.53 26.92,24.30 24.57,22.59 22.22,24.30 23.12,21.53 20.77,19.82 23.67,19.82"/><polygon points="40.95,17.06 41.85,19.82 44.75,19.82 42.40,21.53 43.30,24.30 40.95,22.59 38.60,24.30 39.50,21.53 37.15,19.82 40.05,19.82"/><polygon points="57.33,17.06 58.23,19.82 61.13,19.82 58.78,21.53 59.68,24.30 57.33,22.59 54.98,24.30 55.88,21.53 53.53,19.82 56.43,19.82"/><polygon points="73.71,17.06 74.61,19.82 77.51,19.82 75.16,21.53 76.06,24.30 73.71,22.59 71.36,24.30 72.26,21.53 69.91,19.82 72.81,19.82"/><polygon points="90.09,17.06 90.99,19.82 93.89,19.82 91.54,21.53 92.44,24.30 90.09,22.59 87.74,24.30 88.64,21.53 86.29,19.82 89.19,19.82"/><polygon points="16.38,24.08 17.28,26.84 20.18,26.84 17.83,28.55 18.73,31.32 16.38,29.61 14.03,31.32 14.93,28.55 12.58,26.84 15.48,26.84"/><polygon points="32.76,24.08 33.66,26.84 36.56,26.84 34.21,28.55 35.11,31.32 32.76,29.61 30.41,31.32 31.31,28.55 28.96,26.84 31.86,26.84"/><polygon points="49.14,24.08 50.04,26.84 52.94,26.84 50.59,28.55 51.49,31.32 49.14,29.61 46.79,31.32 47.69,28.55 45.34,26.84 48.24,26.84"/><polygon points="65.52,24.08 66.42,26.84 69.32,26.84 66.97,28.55 67.87,31.32 65.52,29.61 63.17,31.32 64.07,28.55 61.72,26.84 64.62,26.84"/><polygon points="81.90,24.08 82.80,26.84 85.70,26.84 83.35,28.55 84.25,31.32 81.90,29.61 79.55,31.32 80.45,28.55 78.10,26.84 81.00,26.84"/><polygon points="8.19,31.10 9.09,33.86 11.99,33.86 9.64,35.57 10.54,38.34 8.19,36.63 5.84,38.34 6.74,35.57 4.39,33.86 7.29,33.86"/><polygon points="24.57,31.10 25.47,33.86 28.37,33.86 26.02,35.57 26.92,38.34 24.57,36.63 22.22,38.34 23.12,35.57 20.77,33.86 23.67,33.86"/><polygon points="40.95,31.10 41.85,33.86 44.75,33.86 42.40,35.57 43.30,38.34 40.95,36.63 38.60,38.34 39.50,35.57 37.15,33.86 40.05,33.86"/><polygon points="57.33,31.10 58.23,33.86 61.13,33.86 58.78,35.57 59.68,38.34 57.33,36.63 54.98,38.34 55.88,35.57 53.53,33.86 56.43,33.86"/><polygon points="73.71,31.10 74.61,33.86 77.51,33.86 75.16,35.57 76.06,38.34 73.71,36.63 71.36,38.34 72.26,35.57 69.91,33.86 72.81,33.86"/><polygon points="90.09,31.10 90.99,33.86 93.89,33.86 91.54,35.57 92.44,38.34 90.09,36.63 87.74,38.34 88.64,35.57 86.29,33.86 89.19,33.86"/><polygon points="16.38,38.12 17.28,40.88 20.18,40.88 17.83,42.59 18.73,45.36 16.38,43.65 14.03,45.36 14.93,42.59 12.58,40.88 15.48,40.88"/><polygon points="32.76,38.12 33.66,40.88 36.56,40.88 34.21,42.59 35.11,45.36 32.76,43.65 30.41,45.36 31.31,42.59 28.96,40.88 31.86,40.88"/><polygon points="49.14,38.12 50.04,40.88 52.94,40.88 50.59,42.59 51.49,45.36 49.14,43.65 46.79,45.36 47.69,42.59 45.34,40.88 48.24,40.88"/><polygon points="65.52,38.12 66.42,40.88 69.32,40.88 66.97,42.59 67.87,45.36 65.52,43.65 63.17,45.36 64.07,42.59 61.72,40.88 64.62,40.88"/><polygon points="81.90,38.12 82.80,40.88 85.70,40.88 83.35,42.59 84.25,45.36 81.90,43.65 79.55,45.36 80.45,42.59 78.10,40.88 81.00,40.88"/><polygon points="8.19,45.14 9.09,47.90 11.99,47.90 9.64,49.61 10.54,52.38 8.19,50.67 5.84,52.38 6.74,49.61 4.39,47.90 7.29,47.90"/><polygon points="24.57,45.14 25.47,47.90 28.37,47.90 26.02,49.61 26.92,52.38 24.57,50.67 22.22,52.38 23.12,49.61 20.77,47.90 23.67,47.90"/><polygon points="40.95,45.14 41.85,47.90 44.75,47.90 42.40,49.61 43.30,52.38 40.95,50.67 38.60,52.38 39.50,49.61 37.15,47.90 40.05,47.90"/><polygon points="57.33,45.14 58.23,47.90 61.13,47.90 58.78,49.61 59.68,52.38 57.33,50.67 54.98,52.38 55.88,49.61 53.53,47.90 56.43,47.90"/><polygon points="73.71,45.14 74.61,47.90 77.51,47.90 75.16,49.61 76.06,52.38 73.71,50.67 71.36,52.38 72.26,49.61 69.91,47.90 72.81,47.90"/><polygon points="90.09,45.14 90.99,47.90 93.89,47.90 91.54,49.61 92.44,52.38 90.09,50.67 87.74,52.38 88.64,49.61 86.29,47.90 89.19,47.90"/><polygon points="16.38,52.16 17.28,54.92 20.18,54.92 17.83,56.63 18.73,59.40 16.38,57.69 14.03,59.40 14.93,56.63 12.58,54.92 15.48,54.92"/><polygon points="32.76,52.16 33.66,54.92 36.56,54.92 34.21,56.63 35.11,59.40 32.76,57.69 30.41,59.40 31.31,56.63 28.96,54.92 31.86,54.92"/><polygon points="49.14,52.16 50.04,54.92 52.94,54.92 50.59,56.63 51.49,59.40 49.14,57.69 46.79,59.40 47.69,56.63 45.34,54.92 48.24,54.92"/><polygon points="65.52,52.16 66.42,54.92 69.32,54.92 66.97,56.63 67.87,59.40 65.52,57.69 63.17,59.40 64.07,56.63 61.72,54.92 64.62,54.92"/><polygon points="81.90,52.16 82.80,54.92 85.70,54.92 83.35,56.63 84.25,59.40 81.90,57.69 79.55,59.40 80.45,56.63 78.10,54.92 81.00,54.92"/><polygon points="8.19,59.18 9.09,61.94 11.99,61.94 9.64,63.65 10.54,66.42 8.19,64.71 5.84,66.42 6.74,63.65 4.39,61.94 7.29,61.94"/><polygon points="24.57,59.18 25.47,61.94 28.37,61.94 26.02,63.65 26.92,66.42 24.57,64.71 22.22,66.42 23.12,63.65 20.77,61.94 23.67,61.94"/><polygon points="40.95,59.18 41.85,61.94 44.75,61.94 42.40,63.65 43.30,66.42 40.95,64.71 38.60,66.42 39.50,63.65 37.15,61.94 40.05,61.94"/><polygon points="57.33,59.18 58.23,61.94 61.13,61.94 58.78,63.65 59.68,66.42 57.33,64.71 54.98,66.42 55.88,63.65 53.53,61.94 56.43,61.94"/><polygon points="73.71,59.18 74.61,61.94 77.51,61.94 75.16,63.65 76.06,66.42 73.71,64.71 71.36,66.42 72.26,63.65 69.91,61.94 72.81,61.94"/><polygon points="90.09,59.18 90.99,61.94 93.89,61.94 91.54,63.65 92.44,66.42 90.09,64.71 87.74,66.42 88.64,63.65 86.29,61.94 89.19,61.94"/></g></svg><span>Cyber<em>Patriot</em></span></a>
-  <div style="display:flex;align-items:center;gap:4px">
-    <a href="#contact" class="mtop-cta">Get a quote</a>
-    <button class="lock" type="button" onclick="openAdminLogin()" aria-label="Owner login" title="Owner login"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
-  </div>
-</header>
 <div class="app">
 
 <!-- ── MAIN: watch a website get built ── -->
 <main class="stage" id="stage" aria-labelledby="stageTitle">
+  <canvas class="flag" id="flagCanvas" aria-hidden="true"></canvas>
   <div class="stage-top">
     <div>
-      <div class="stage-eyebrow">Watch it come together</div>
-      <h2 class="stage-title" id="stageTitle">From idea to <em>live website</em></h2>
-      <p class="stage-caption" id="caption" aria-live="polite">Every site starts with a plan.</p>
+      <a href="#" class="sbrand"><svg class="brand-flag" aria-hidden="true" viewBox="0 0 247 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="247" height="130" fill="#ffffff"/><g fill="#b22234"><rect y="0.000" width="247" height="10.000"/><rect y="20.000" width="247" height="10.000"/><rect y="40.000" width="247" height="10.000"/><rect y="60.000" width="247" height="10.000"/><rect y="80.000" width="247" height="10.000"/><rect y="100.000" width="247" height="10.000"/><rect y="120.000" width="247" height="10.000"/></g><rect width="98.8" height="70" fill="#3c3b6e"/><g fill="#ffffff"><polygon points="8.19,3.02 9.09,5.78 11.99,5.78 9.64,7.49 10.54,10.26 8.19,8.55 5.84,10.26 6.74,7.49 4.39,5.78 7.29,5.78"/><polygon points="24.57,3.02 25.47,5.78 28.37,5.78 26.02,7.49 26.92,10.26 24.57,8.55 22.22,10.26 23.12,7.49 20.77,5.78 23.67,5.78"/><polygon points="40.95,3.02 41.85,5.78 44.75,5.78 42.40,7.49 43.30,10.26 40.95,8.55 38.60,10.26 39.50,7.49 37.15,5.78 40.05,5.78"/><polygon points="57.33,3.02 58.23,5.78 61.13,5.78 58.78,7.49 59.68,10.26 57.33,8.55 54.98,10.26 55.88,7.49 53.53,5.78 56.43,5.78"/><polygon points="73.71,3.02 74.61,5.78 77.51,5.78 75.16,7.49 76.06,10.26 73.71,8.55 71.36,10.26 72.26,7.49 69.91,5.78 72.81,5.78"/><polygon points="90.09,3.02 90.99,5.78 93.89,5.78 91.54,7.49 92.44,10.26 90.09,8.55 87.74,10.26 88.64,7.49 86.29,5.78 89.19,5.78"/><polygon points="16.38,10.04 17.28,12.80 20.18,12.80 17.83,14.51 18.73,17.28 16.38,15.57 14.03,17.28 14.93,14.51 12.58,12.80 15.48,12.80"/><polygon points="32.76,10.04 33.66,12.80 36.56,12.80 34.21,14.51 35.11,17.28 32.76,15.57 30.41,17.28 31.31,14.51 28.96,12.80 31.86,12.80"/><polygon points="49.14,10.04 50.04,12.80 52.94,12.80 50.59,14.51 51.49,17.28 49.14,15.57 46.79,17.28 47.69,14.51 45.34,12.80 48.24,12.80"/><polygon points="65.52,10.04 66.42,12.80 69.32,12.80 66.97,14.51 67.87,17.28 65.52,15.57 63.17,17.28 64.07,14.51 61.72,12.80 64.62,12.80"/><polygon points="81.90,10.04 82.80,12.80 85.70,12.80 83.35,14.51 84.25,17.28 81.90,15.57 79.55,17.28 80.45,14.51 78.10,12.80 81.00,12.80"/><polygon points="8.19,17.06 9.09,19.82 11.99,19.82 9.64,21.53 10.54,24.30 8.19,22.59 5.84,24.30 6.74,21.53 4.39,19.82 7.29,19.82"/><polygon points="24.57,17.06 25.47,19.82 28.37,19.82 26.02,21.53 26.92,24.30 24.57,22.59 22.22,24.30 23.12,21.53 20.77,19.82 23.67,19.82"/><polygon points="40.95,17.06 41.85,19.82 44.75,19.82 42.40,21.53 43.30,24.30 40.95,22.59 38.60,24.30 39.50,21.53 37.15,19.82 40.05,19.82"/><polygon points="57.33,17.06 58.23,19.82 61.13,19.82 58.78,21.53 59.68,24.30 57.33,22.59 54.98,24.30 55.88,21.53 53.53,19.82 56.43,19.82"/><polygon points="73.71,17.06 74.61,19.82 77.51,19.82 75.16,21.53 76.06,24.30 73.71,22.59 71.36,24.30 72.26,21.53 69.91,19.82 72.81,19.82"/><polygon points="90.09,17.06 90.99,19.82 93.89,19.82 91.54,21.53 92.44,24.30 90.09,22.59 87.74,24.30 88.64,21.53 86.29,19.82 89.19,19.82"/><polygon points="16.38,24.08 17.28,26.84 20.18,26.84 17.83,28.55 18.73,31.32 16.38,29.61 14.03,31.32 14.93,28.55 12.58,26.84 15.48,26.84"/><polygon points="32.76,24.08 33.66,26.84 36.56,26.84 34.21,28.55 35.11,31.32 32.76,29.61 30.41,31.32 31.31,28.55 28.96,26.84 31.86,26.84"/><polygon points="49.14,24.08 50.04,26.84 52.94,26.84 50.59,28.55 51.49,31.32 49.14,29.61 46.79,31.32 47.69,28.55 45.34,26.84 48.24,26.84"/><polygon points="65.52,24.08 66.42,26.84 69.32,26.84 66.97,28.55 67.87,31.32 65.52,29.61 63.17,31.32 64.07,28.55 61.72,26.84 64.62,26.84"/><polygon points="81.90,24.08 82.80,26.84 85.70,26.84 83.35,28.55 84.25,31.32 81.90,29.61 79.55,31.32 80.45,28.55 78.10,26.84 81.00,26.84"/><polygon points="8.19,31.10 9.09,33.86 11.99,33.86 9.64,35.57 10.54,38.34 8.19,36.63 5.84,38.34 6.74,35.57 4.39,33.86 7.29,33.86"/><polygon points="24.57,31.10 25.47,33.86 28.37,33.86 26.02,35.57 26.92,38.34 24.57,36.63 22.22,38.34 23.12,35.57 20.77,33.86 23.67,33.86"/><polygon points="40.95,31.10 41.85,33.86 44.75,33.86 42.40,35.57 43.30,38.34 40.95,36.63 38.60,38.34 39.50,35.57 37.15,33.86 40.05,33.86"/><polygon points="57.33,31.10 58.23,33.86 61.13,33.86 58.78,35.57 59.68,38.34 57.33,36.63 54.98,38.34 55.88,35.57 53.53,33.86 56.43,33.86"/><polygon points="73.71,31.10 74.61,33.86 77.51,33.86 75.16,35.57 76.06,38.34 73.71,36.63 71.36,38.34 72.26,35.57 69.91,33.86 72.81,33.86"/><polygon points="90.09,31.10 90.99,33.86 93.89,33.86 91.54,35.57 92.44,38.34 90.09,36.63 87.74,38.34 88.64,35.57 86.29,33.86 89.19,33.86"/><polygon points="16.38,38.12 17.28,40.88 20.18,40.88 17.83,42.59 18.73,45.36 16.38,43.65 14.03,45.36 14.93,42.59 12.58,40.88 15.48,40.88"/><polygon points="32.76,38.12 33.66,40.88 36.56,40.88 34.21,42.59 35.11,45.36 32.76,43.65 30.41,45.36 31.31,42.59 28.96,40.88 31.86,40.88"/><polygon points="49.14,38.12 50.04,40.88 52.94,40.88 50.59,42.59 51.49,45.36 49.14,43.65 46.79,45.36 47.69,42.59 45.34,40.88 48.24,40.88"/><polygon points="65.52,38.12 66.42,40.88 69.32,40.88 66.97,42.59 67.87,45.36 65.52,43.65 63.17,45.36 64.07,42.59 61.72,40.88 64.62,40.88"/><polygon points="81.90,38.12 82.80,40.88 85.70,40.88 83.35,42.59 84.25,45.36 81.90,43.65 79.55,45.36 80.45,42.59 78.10,40.88 81.00,40.88"/><polygon points="8.19,45.14 9.09,47.90 11.99,47.90 9.64,49.61 10.54,52.38 8.19,50.67 5.84,52.38 6.74,49.61 4.39,47.90 7.29,47.90"/><polygon points="24.57,45.14 25.47,47.90 28.37,47.90 26.02,49.61 26.92,52.38 24.57,50.67 22.22,52.38 23.12,49.61 20.77,47.90 23.67,47.90"/><polygon points="40.95,45.14 41.85,47.90 44.75,47.90 42.40,49.61 43.30,52.38 40.95,50.67 38.60,52.38 39.50,49.61 37.15,47.90 40.05,47.90"/><polygon points="57.33,45.14 58.23,47.90 61.13,47.90 58.78,49.61 59.68,52.38 57.33,50.67 54.98,52.38 55.88,49.61 53.53,47.90 56.43,47.90"/><polygon points="73.71,45.14 74.61,47.90 77.51,47.90 75.16,49.61 76.06,52.38 73.71,50.67 71.36,52.38 72.26,49.61 69.91,47.90 72.81,47.90"/><polygon points="90.09,45.14 90.99,47.90 93.89,47.90 91.54,49.61 92.44,52.38 90.09,50.67 87.74,52.38 88.64,49.61 86.29,47.90 89.19,47.90"/><polygon points="16.38,52.16 17.28,54.92 20.18,54.92 17.83,56.63 18.73,59.40 16.38,57.69 14.03,59.40 14.93,56.63 12.58,54.92 15.48,54.92"/><polygon points="32.76,52.16 33.66,54.92 36.56,54.92 34.21,56.63 35.11,59.40 32.76,57.69 30.41,59.40 31.31,56.63 28.96,54.92 31.86,54.92"/><polygon points="49.14,52.16 50.04,54.92 52.94,54.92 50.59,56.63 51.49,59.40 49.14,57.69 46.79,59.40 47.69,56.63 45.34,54.92 48.24,54.92"/><polygon points="65.52,52.16 66.42,54.92 69.32,54.92 66.97,56.63 67.87,59.40 65.52,57.69 63.17,59.40 64.07,56.63 61.72,54.92 64.62,54.92"/><polygon points="81.90,52.16 82.80,54.92 85.70,54.92 83.35,56.63 84.25,59.40 81.90,57.69 79.55,59.40 80.45,56.63 78.10,54.92 81.00,54.92"/><polygon points="8.19,59.18 9.09,61.94 11.99,61.94 9.64,63.65 10.54,66.42 8.19,64.71 5.84,66.42 6.74,63.65 4.39,61.94 7.29,61.94"/><polygon points="24.57,59.18 25.47,61.94 28.37,61.94 26.02,63.65 26.92,66.42 24.57,64.71 22.22,66.42 23.12,63.65 20.77,61.94 23.67,61.94"/><polygon points="40.95,59.18 41.85,61.94 44.75,61.94 42.40,63.65 43.30,66.42 40.95,64.71 38.60,66.42 39.50,63.65 37.15,61.94 40.05,61.94"/><polygon points="57.33,59.18 58.23,61.94 61.13,61.94 58.78,63.65 59.68,66.42 57.33,64.71 54.98,66.42 55.88,63.65 53.53,61.94 56.43,61.94"/><polygon points="73.71,59.18 74.61,61.94 77.51,61.94 75.16,63.65 76.06,66.42 73.71,64.71 71.36,66.42 72.26,63.65 69.91,61.94 72.81,61.94"/><polygon points="90.09,59.18 90.99,61.94 93.89,61.94 91.54,63.65 92.44,66.42 90.09,64.71 87.74,66.42 88.64,63.65 86.29,61.94 89.19,61.94"/></g></svg><span>Cyber<em>Patriot</em></span></a>
+      <div class="stage-eyebrow">Watch a website come together</div>
+      <h1 class="stage-title" id="stageTitle">From a blank page to <em>your live website</em></h1>
+      <p class="stage-caption" id="caption" aria-live="polite">It all starts with a blank page.</p>
     </div>
-    <button class="play" id="playBtn" type="button" aria-pressed="false">
-      <svg id="playIco" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-      <span id="playTxt">Pause</span>
-    </button>
+    <div class="top-actions">
+      <button class="play" id="playBtn" type="button" aria-pressed="false">
+        <svg id="playIco" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <span id="playTxt">Pause</span>
+      </button>
+      <button class="more" id="moreBtn" type="button" aria-expanded="false" aria-controls="side">
+        <span>More info</span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+    </div>
   </div>
 
   <div class="stage-main">
-    <div class="bw-wrap" id="bw">
-      <div class="bw" role="img" aria-label="Animation: a website being planned, designed, coded, made mobile-friendly and launched, followed by real client sites">
+    <div class="bw-wrap">
+      <div class="bw" role="img" aria-label="Animation: starting from a blank page, Home, About, Services and Contact pages are added one by one, then the website launches on desktop and phone, followed by real client websites">
         <div class="bw-bar">
           <i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
-          <div class="bw-url"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h8V8a4 4 0 0 0-8 0v2z"/></svg><span id="url"></span><span class="caret"></span></div>
+          <div class="bw-url"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h8V8a4 4 0 0 0-8 0v2z"/></svg><span id="urlHost">your-business.com</span><span class="path" id="urlPath"></span></div>
         </div>
-        <div class="bw-page">
-          <div class="mk">
-            <div class="blk mk-nav" style="--d:.05s"><div class="logo-blk"></div><div class="nav-links"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div><div class="nav-btn"></div></div>
-            <div class="blk mk-hero" style="--d:.25s">
-              <div>
-                <div class="h-title">Your Business,<br><em>online.</em></div>
-                <div class="bar" style="width:92%;margin-top:14px;--d:.3s"></div>
-                <div class="bar" style="width:70%;margin-top:8px;--d:.35s"></div>
-                <div class="h-btn">Book now</div>
+        <div class="bw-page" id="bwPage">
+          <div class="bld">
+            <div class="panel">
+              <div class="panel-h">Pages</div>
+              <div class="plist">
+                <div class="pl" data-i="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+                <div class="pl" data-i="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About</div>
+                <div class="pl" data-i="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Services</div>
+                <div class="pl" data-i="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</div>
               </div>
-              <div class="h-art"><div class="sun"></div><div class="hill"></div><div class="hill b"></div></div>
+              <div class="add" id="addBtn">+ Add page</div>
             </div>
-            <div class="blk mk-cards" style="--d:.45s">
-              <div class="blk mk-card" style="--d:.5s"><div class="ic" style="--d:.5s"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
-              <div class="blk mk-card" style="--d:.62s"><div class="ic" style="--d:.62s"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
-              <div class="blk mk-card" style="--d:.74s"><div class="ic" style="--d:.74s"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+            <div class="cnv">
+              <div class="snav">
+                <div class="slogo"><i></i>Your Business</div>
+                <span class="sl" data-i="0">Home</span><span class="sl" data-i="1">About</span><span class="sl" data-i="2">Services</span><span class="sl" data-i="3">Contact</span>
+              </div>
+              <div class="pages">
+                <div class="blank"><b>Blank page</b><span>Let's build something <span class="cr"></span></span></div>
+
+                <div class="pg home" data-i="0">
+                  <div class="hero it" style="--d:.15s">
+                    <div>
+                      <div class="ttl it" style="font-size:3.6cqw;--d:.35s">Your Business,<br><em>online.</em></div>
+                      <div class="bar grow" style="width:92%;margin-top:1.6cqw;--d:.55s"></div>
+                      <div class="bar grow" style="width:68%;margin-top:.9cqw;--d:.65s"></div>
+                      <div class="it" style="margin-top:1.8cqw;--d:.8s"><span class="btn-s">Book now</span></div>
+                    </div>
+                    <div class="art it" style="--d:.45s"><div class="sun"></div><div class="hill"></div><div class="hill b"></div></div>
+                  </div>
+                  <div class="cards3">
+                    <div class="card it" style="--d:.9s"><span class="ic" style="background:var(--red)"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                    <div class="card it" style="--d:1s"><span class="ic" style="background:var(--navy)"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                    <div class="card it" style="--d:1.1s"><span class="ic" style="background:#d4a73a"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                  </div>
+                </div>
+
+                <div class="pg about" data-i="1">
+                  <div class="portrait it" style="--d:.2s"><div class="head"></div><div class="body"></div></div>
+                  <div>
+                    <div class="eyb it" style="--d:.35s">About us</div>
+                    <div class="ttl it" style="--d:.45s">Our <em>story</em></div>
+                    <div class="bar grow" style="width:96%;--d:.6s"></div>
+                    <div class="bar grow" style="width:90%;margin-top:.9cqw;--d:.7s"></div>
+                    <div class="bar grow" style="width:76%;margin-top:.9cqw;--d:.8s"></div>
+                    <div class="chips3"><span class="it" style="--d:.95s"><i></i></span><span class="it" style="--d:1.05s"><i></i></span><span class="it" style="--d:1.15s"><i></i></span></div>
+                  </div>
+                </div>
+
+                <div class="pg services" data-i="2">
+                  <div class="eyb it" style="--d:.15s">What we do</div>
+                  <div class="ttl it" style="--d:.25s">Our <em>services</em></div>
+                  <div class="grid6">
+                    <div class="tile it" style="--d:.4s"><span class="sq" style="background:var(--red)"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                    <div class="tile it" style="--d:.5s"><span class="sq" style="background:var(--navy)"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                    <div class="tile it" style="--d:.6s"><span class="sq" style="background:#d4a73a"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                    <div class="tile it" style="--d:.7s"><span class="sq" style="background:#25407a"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                    <div class="tile it" style="--d:.8s"><span class="sq" style="background:#ff7a6b"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                    <div class="tile it" style="--d:.9s"><span class="sq" style="background:#10b981"></span><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div></div>
+                  </div>
+                </div>
+
+                <div class="pg contact" data-i="3">
+                  <div>
+                    <div class="eyb it" style="--d:.15s">Get in touch</div>
+                    <div class="ttl it" style="--d:.25s">Contact <em>us</em></div>
+                    <div class="inp it" style="--d:.4s"></div>
+                    <div class="inp it" style="--d:.5s"></div>
+                    <div class="inp tall it" style="--d:.6s"></div>
+                    <div class="it" style="--d:.75s"><span class="btn-s" style="background:var(--red)">Send message</span></div>
+                  </div>
+                  <div class="map it" style="--d:.35s"><div class="road"></div><div class="road v"></div><div class="pin"></div></div>
+                </div>
+              </div>
             </div>
-            <div class="blk mk-foot" style="--d:.86s"></div>
           </div>
+
+          <svg class="cur-ptr hide" id="ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0e1b33" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="ripple" id="rip"></span>
+
           <div class="ex e1"><img src="work-thinkvision.jpg" alt=""></div>
           <div class="ex e2"><img src="work-elevated-ink.jpg" alt=""></div>
           <div class="ex-cap c1"><b>ThinkVision Consulting</b><span>Live client site</span><a href="https://thinkvisionllc.com" target="_blank" rel="noopener">Visit site →</a></div>
@@ -353,46 +475,50 @@ button{font-family:inherit}
         </div>
       </div>
 
-      <div class="code" aria-hidden="true">
-        <div class="code-bar"><b>index.html</b> · styles.css</div>
-        <pre id="code"></pre>
-        <div class="code-prog"><span></span></div>
-      </div>
-
       <div class="phone" aria-hidden="true">
         <div class="phone-scr"><div class="ph-nav"></div><div class="ph-hero"></div><div class="ph-title"></div><div class="ph-bar"></div><div class="ph-bar" style="width:70%"></div><div class="ph-btn"></div><div class="ph-card"></div><div class="ph-card"></div></div>
       </div>
-
       <div class="toast" aria-hidden="true"><span class="ok">✓</span><div>Your site is live!<small>your-business.com</small></div></div>
-      <svg class="spark" style="left:72%;top:30%;--x:-60px;--y:-70px;--d:.1s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
-      <svg class="spark" style="left:80%;top:40%;--x:70px;--y:-50px;--d:.25s;color:#ff5a6b" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
-      <svg class="spark" style="left:60%;top:20%;--x:-30px;--y:-90px;--d:.4s;color:#fff" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
-      <svg class="spark" style="left:88%;top:22%;--x:50px;--y:-80px;--d:.55s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
+      <div class="confetti" aria-hidden="true">
+        <i style="left:55%;background:#b22234;--x:-120px;--y:-160px;--r:260deg;--d:.4s"></i>
+        <i style="left:60%;background:#f3d27a;--x:-40px;--y:-200px;--r:-200deg;--d:.45s"></i>
+        <i style="left:65%;background:#ffffff;--x:60px;--y:-180px;--r:300deg;--d:.5s"></i>
+        <i style="left:70%;background:#25407a;--x:140px;--y:-150px;--r:-280deg;--d:.55s"></i>
+        <i style="left:50%;background:#ff5a6b;--x:-180px;--y:-90px;--r:180deg;--d:.6s"></i>
+        <i style="left:75%;background:#f3d27a;--x:190px;--y:-80px;--r:-160deg;--d:.65s"></i>
+        <i style="left:58%;background:#ffffff;--x:-80px;--y:-240px;--r:220deg;--d:.7s"></i>
+        <i style="left:68%;background:#b22234;--x:100px;--y:-230px;--r:-240deg;--d:.75s"></i>
+      </div>
     </div>
   </div>
 
-  <nav class="steps-strip" aria-label="Build steps">
-    <button class="chip" type="button" data-p="1"><b>01</b>Plan<i></i></button>
-    <button class="chip" type="button" data-p="2"><b>02</b>Design<i></i></button>
-    <button class="chip" type="button" data-p="3"><b>03</b>Build<i></i></button>
-    <button class="chip" type="button" data-p="4"><b>04</b>Mobile<i></i></button>
-    <button class="chip" type="button" data-p="5"><b>05</b>Launch<i></i></button>
-    <button class="chip" type="button" data-p="6"><b>06</b>Real sites<i></i></button>
+  <nav class="steps-strip" aria-label="Animation steps">
+    <button class="chip" type="button" data-p="0"><b>01</b>Blank page<i></i></button>
+    <button class="chip" type="button" data-p="1"><b>02</b>Home<i></i></button>
+    <button class="chip" type="button" data-p="2"><b>03</b>About<i></i></button>
+    <button class="chip" type="button" data-p="3"><b>04</b>Services<i></i></button>
+    <button class="chip" type="button" data-p="4"><b>05</b>Contact<i></i></button>
+    <button class="chip" type="button" data-p="5"><b>06</b>Launch<i></i></button>
+    <button class="chip" type="button" data-p="6"><b>07</b>Real sites<i></i></button>
   </nav>
 </main>
 
 <!-- ── SIDEBAR: how it works + contact ── -->
-<aside class="side" aria-label="About CyberPatriot and contact">
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="side" id="side" aria-label="More info: how it works and contact" aria-hidden="true" inert>
   <div class="side-in">
     <div class="side-top">
       <a href="#" class="brand"><svg class="brand-flag" viewBox="0 0 247 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="247" height="130" fill="#ffffff"/><g fill="#b22234"><rect y="0.000" width="247" height="10.000"/><rect y="20.000" width="247" height="10.000"/><rect y="40.000" width="247" height="10.000"/><rect y="60.000" width="247" height="10.000"/><rect y="80.000" width="247" height="10.000"/><rect y="100.000" width="247" height="10.000"/><rect y="120.000" width="247" height="10.000"/></g><rect width="98.8" height="70" fill="#3c3b6e"/><g fill="#ffffff"><polygon points="8.19,3.02 9.09,5.78 11.99,5.78 9.64,7.49 10.54,10.26 8.19,8.55 5.84,10.26 6.74,7.49 4.39,5.78 7.29,5.78"/><polygon points="24.57,3.02 25.47,5.78 28.37,5.78 26.02,7.49 26.92,10.26 24.57,8.55 22.22,10.26 23.12,7.49 20.77,5.78 23.67,5.78"/><polygon points="40.95,3.02 41.85,5.78 44.75,5.78 42.40,7.49 43.30,10.26 40.95,8.55 38.60,10.26 39.50,7.49 37.15,5.78 40.05,5.78"/><polygon points="57.33,3.02 58.23,5.78 61.13,5.78 58.78,7.49 59.68,10.26 57.33,8.55 54.98,10.26 55.88,7.49 53.53,5.78 56.43,5.78"/><polygon points="73.71,3.02 74.61,5.78 77.51,5.78 75.16,7.49 76.06,10.26 73.71,8.55 71.36,10.26 72.26,7.49 69.91,5.78 72.81,5.78"/><polygon points="90.09,3.02 90.99,5.78 93.89,5.78 91.54,7.49 92.44,10.26 90.09,8.55 87.74,10.26 88.64,7.49 86.29,5.78 89.19,5.78"/><polygon points="16.38,10.04 17.28,12.80 20.18,12.80 17.83,14.51 18.73,17.28 16.38,15.57 14.03,17.28 14.93,14.51 12.58,12.80 15.48,12.80"/><polygon points="32.76,10.04 33.66,12.80 36.56,12.80 34.21,14.51 35.11,17.28 32.76,15.57 30.41,17.28 31.31,14.51 28.96,12.80 31.86,12.80"/><polygon points="49.14,10.04 50.04,12.80 52.94,12.80 50.59,14.51 51.49,17.28 49.14,15.57 46.79,17.28 47.69,14.51 45.34,12.80 48.24,12.80"/><polygon points="65.52,10.04 66.42,12.80 69.32,12.80 66.97,14.51 67.87,17.28 65.52,15.57 63.17,17.28 64.07,14.51 61.72,12.80 64.62,12.80"/><polygon points="81.90,10.04 82.80,12.80 85.70,12.80 83.35,14.51 84.25,17.28 81.90,15.57 79.55,17.28 80.45,14.51 78.10,12.80 81.00,12.80"/><polygon points="8.19,17.06 9.09,19.82 11.99,19.82 9.64,21.53 10.54,24.30 8.19,22.59 5.84,24.30 6.74,21.53 4.39,19.82 7.29,19.82"/><polygon points="24.57,17.06 25.47,19.82 28.37,19.82 26.02,21.53 26.92,24.30 24.57,22.59 22.22,24.30 23.12,21.53 20.77,19.82 23.67,19.82"/><polygon points="40.95,17.06 41.85,19.82 44.75,19.82 42.40,21.53 43.30,24.30 40.95,22.59 38.60,24.30 39.50,21.53 37.15,19.82 40.05,19.82"/><polygon points="57.33,17.06 58.23,19.82 61.13,19.82 58.78,21.53 59.68,24.30 57.33,22.59 54.98,24.30 55.88,21.53 53.53,19.82 56.43,19.82"/><polygon points="73.71,17.06 74.61,19.82 77.51,19.82 75.16,21.53 76.06,24.30 73.71,22.59 71.36,24.30 72.26,21.53 69.91,19.82 72.81,19.82"/><polygon points="90.09,17.06 90.99,19.82 93.89,19.82 91.54,21.53 92.44,24.30 90.09,22.59 87.74,24.30 88.64,21.53 86.29,19.82 89.19,19.82"/><polygon points="16.38,24.08 17.28,26.84 20.18,26.84 17.83,28.55 18.73,31.32 16.38,29.61 14.03,31.32 14.93,28.55 12.58,26.84 15.48,26.84"/><polygon points="32.76,24.08 33.66,26.84 36.56,26.84 34.21,28.55 35.11,31.32 32.76,29.61 30.41,31.32 31.31,28.55 28.96,26.84 31.86,26.84"/><polygon points="49.14,24.08 50.04,26.84 52.94,26.84 50.59,28.55 51.49,31.32 49.14,29.61 46.79,31.32 47.69,28.55 45.34,26.84 48.24,26.84"/><polygon points="65.52,24.08 66.42,26.84 69.32,26.84 66.97,28.55 67.87,31.32 65.52,29.61 63.17,31.32 64.07,28.55 61.72,26.84 64.62,26.84"/><polygon points="81.90,24.08 82.80,26.84 85.70,26.84 83.35,28.55 84.25,31.32 81.90,29.61 79.55,31.32 80.45,28.55 78.10,26.84 81.00,26.84"/><polygon points="8.19,31.10 9.09,33.86 11.99,33.86 9.64,35.57 10.54,38.34 8.19,36.63 5.84,38.34 6.74,35.57 4.39,33.86 7.29,33.86"/><polygon points="24.57,31.10 25.47,33.86 28.37,33.86 26.02,35.57 26.92,38.34 24.57,36.63 22.22,38.34 23.12,35.57 20.77,33.86 23.67,33.86"/><polygon points="40.95,31.10 41.85,33.86 44.75,33.86 42.40,35.57 43.30,38.34 40.95,36.63 38.60,38.34 39.50,35.57 37.15,33.86 40.05,33.86"/><polygon points="57.33,31.10 58.23,33.86 61.13,33.86 58.78,35.57 59.68,38.34 57.33,36.63 54.98,38.34 55.88,35.57 53.53,33.86 56.43,33.86"/><polygon points="73.71,31.10 74.61,33.86 77.51,33.86 75.16,35.57 76.06,38.34 73.71,36.63 71.36,38.34 72.26,35.57 69.91,33.86 72.81,33.86"/><polygon points="90.09,31.10 90.99,33.86 93.89,33.86 91.54,35.57 92.44,38.34 90.09,36.63 87.74,38.34 88.64,35.57 86.29,33.86 89.19,33.86"/><polygon points="16.38,38.12 17.28,40.88 20.18,40.88 17.83,42.59 18.73,45.36 16.38,43.65 14.03,45.36 14.93,42.59 12.58,40.88 15.48,40.88"/><polygon points="32.76,38.12 33.66,40.88 36.56,40.88 34.21,42.59 35.11,45.36 32.76,43.65 30.41,45.36 31.31,42.59 28.96,40.88 31.86,40.88"/><polygon points="49.14,38.12 50.04,40.88 52.94,40.88 50.59,42.59 51.49,45.36 49.14,43.65 46.79,45.36 47.69,42.59 45.34,40.88 48.24,40.88"/><polygon points="65.52,38.12 66.42,40.88 69.32,40.88 66.97,42.59 67.87,45.36 65.52,43.65 63.17,45.36 64.07,42.59 61.72,40.88 64.62,40.88"/><polygon points="81.90,38.12 82.80,40.88 85.70,40.88 83.35,42.59 84.25,45.36 81.90,43.65 79.55,45.36 80.45,42.59 78.10,40.88 81.00,40.88"/><polygon points="8.19,45.14 9.09,47.90 11.99,47.90 9.64,49.61 10.54,52.38 8.19,50.67 5.84,52.38 6.74,49.61 4.39,47.90 7.29,47.90"/><polygon points="24.57,45.14 25.47,47.90 28.37,47.90 26.02,49.61 26.92,52.38 24.57,50.67 22.22,52.38 23.12,49.61 20.77,47.90 23.67,47.90"/><polygon points="40.95,45.14 41.85,47.90 44.75,47.90 42.40,49.61 43.30,52.38 40.95,50.67 38.60,52.38 39.50,49.61 37.15,47.90 40.05,47.90"/><polygon points="57.33,45.14 58.23,47.90 61.13,47.90 58.78,49.61 59.68,52.38 57.33,50.67 54.98,52.38 55.88,49.61 53.53,47.90 56.43,47.90"/><polygon points="73.71,45.14 74.61,47.90 77.51,47.90 75.16,49.61 76.06,52.38 73.71,50.67 71.36,52.38 72.26,49.61 69.91,47.90 72.81,47.90"/><polygon points="90.09,45.14 90.99,47.90 93.89,47.90 91.54,49.61 92.44,52.38 90.09,50.67 87.74,52.38 88.64,49.61 86.29,47.90 89.19,47.90"/><polygon points="16.38,52.16 17.28,54.92 20.18,54.92 17.83,56.63 18.73,59.40 16.38,57.69 14.03,59.40 14.93,56.63 12.58,54.92 15.48,54.92"/><polygon points="32.76,52.16 33.66,54.92 36.56,54.92 34.21,56.63 35.11,59.40 32.76,57.69 30.41,59.40 31.31,56.63 28.96,54.92 31.86,54.92"/><polygon points="49.14,52.16 50.04,54.92 52.94,54.92 50.59,56.63 51.49,59.40 49.14,57.69 46.79,59.40 47.69,56.63 45.34,54.92 48.24,54.92"/><polygon points="65.52,52.16 66.42,54.92 69.32,54.92 66.97,56.63 67.87,59.40 65.52,57.69 63.17,59.40 64.07,56.63 61.72,54.92 64.62,54.92"/><polygon points="81.90,52.16 82.80,54.92 85.70,54.92 83.35,56.63 84.25,59.40 81.90,57.69 79.55,59.40 80.45,56.63 78.10,54.92 81.00,54.92"/><polygon points="8.19,59.18 9.09,61.94 11.99,61.94 9.64,63.65 10.54,66.42 8.19,64.71 5.84,66.42 6.74,63.65 4.39,61.94 7.29,61.94"/><polygon points="24.57,59.18 25.47,61.94 28.37,61.94 26.02,63.65 26.92,66.42 24.57,64.71 22.22,66.42 23.12,63.65 20.77,61.94 23.67,61.94"/><polygon points="40.95,59.18 41.85,61.94 44.75,61.94 42.40,63.65 43.30,66.42 40.95,64.71 38.60,66.42 39.50,63.65 37.15,61.94 40.05,61.94"/><polygon points="57.33,59.18 58.23,61.94 61.13,61.94 58.78,63.65 59.68,66.42 57.33,64.71 54.98,66.42 55.88,63.65 53.53,61.94 56.43,61.94"/><polygon points="73.71,59.18 74.61,61.94 77.51,61.94 75.16,63.65 76.06,66.42 73.71,64.71 71.36,66.42 72.26,63.65 69.91,61.94 72.81,61.94"/><polygon points="90.09,59.18 90.99,61.94 93.89,61.94 91.54,63.65 92.44,66.42 90.09,64.71 87.74,66.42 88.64,63.65 86.29,61.94 89.19,61.94"/></g></svg><span>Cyber<em>Patriot</em></span></a>
-      <button class="lock" type="button" onclick="openAdminLogin()" aria-label="Owner login" title="Owner login">
+      <span style="display:flex;gap:6px;margin-left:auto"><button class="lock" type="button" onclick="openAdminLogin()" aria-label="Owner login" title="Owner login">
         <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </button>
+      <button class="side-x" id="sideClose" type="button" aria-label="Close more info">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button></span>
     </div>
 
     <div class="vet" role="note"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Veteran-Owned &amp; Operated</div>
-    <h1>Websites built for <em>your</em> business.</h1>
+    <h2 class="side-title">Websites built for <em>your</em> business.</h2>
     <p class="lede">Custom websites for local businesses in Martinsburg, WV and beyond. You tell me what you need, I build it, and it's yours to keep.</p>
     <div class="facts">
       <div class="fact"><b>5–9</b><span>days to launch</span></div>
@@ -527,92 +653,154 @@ button{font-family:inherit}
 </div>
 
 <script>
-/* ── "Watch it come together" animation ── */
+/* ── Waving flag background ── */
 (function(){
   var stage = document.getElementById('stage');
-  var urlEl = document.getElementById('url');
-  var codeEl = document.getElementById('code');
+  var cv = document.getElementById('flagCanvas');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!cv || !cv.getContext || reduce){ if(cv) cv.style.display='none'; return; }
+  var ctx = cv.getContext('2d'), img = new Image(), w = 0, h = 0, dpr = 1, ready = false, visible = true, last = 0, raf = 0;
+  var A = 16;            // wave height in px
+  var SLICE = 4;         // slice width in px
+  img.onload = function(){ ready = true; size(); loop(0); };
+  img.src = 'flag-bg.jpg';
+  function size(){
+    var r = stage.getBoundingClientRect();
+    dpr = Math.min(1.25, window.devicePixelRatio || 1);
+    w = Math.ceil(r.width); h = Math.ceil(r.height);
+    cv.width = Math.ceil(w*dpr); cv.height = Math.ceil(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(t){
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var s = Math.max((w + 2*A) / iw, (h + 2*A + 24) / ih);
+    var dw = iw*s, dh = ih*s, ox = (w - dw)/2, oy = (h - dh)/2;
+    ctx.clearRect(0,0,w,h);
+    for(var x = 0; x < w; x += SLICE){
+      var u = x / w;
+      var ph = u * Math.PI * 2.6 - t * 0.0017;
+      var amp = A * (0.2 + 0.8*u);                       // the pole side (left) moves least
+      var dy = Math.sin(ph) * amp + Math.sin(u*9 - t*0.0031) * 2.2;
+      var sx = (x - ox) / s;
+      ctx.drawImage(img, sx, 0, SLICE / s, ih, x, oy + dy, SLICE + 0.7, dh);
+      var c = Math.cos(ph);
+      ctx.fillStyle = c > 0 ? 'rgba(255,255,255,' + (c*0.09).toFixed(3) + ')' : 'rgba(0,0,0,' + (-c*0.24).toFixed(3) + ')';
+      ctx.fillRect(x, 0, SLICE + 0.7, h);
+    }
+  }
+  function loop(t){
+    raf = requestAnimationFrame(loop);
+    if(!ready || !visible || document.hidden) return;
+    if(t - last < 33) return;                            // about 30 frames a second
+    last = t; draw(t);
+  }
+  window.addEventListener('resize', function(){ if(ready) size(); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(stage);
+  }
+})();
+
+/* ── "Watch a website come together" animation ── */
+(function(){
+  var stage = document.getElementById('stage');
+  var page = document.getElementById('bwPage');
   var capEl = document.getElementById('caption');
+  var hostEl = document.getElementById('urlHost'), pathEl = document.getElementById('urlPath');
+  var ptr = document.getElementById('ptr'), rip = document.getElementById('rip'), addBtn = document.getElementById('addBtn');
+  var pls = [].slice.call(document.querySelectorAll('.pl'));
+  var sls = [].slice.call(document.querySelectorAll('.sl'));
+  var pgs = [].slice.call(document.querySelectorAll('.pg'));
   var chips = [].slice.call(document.querySelectorAll('.chip'));
   var playBtn = document.getElementById('playBtn');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var CODE = [
-    ['<span class="tg">&lt;header</span> <span class="at">class</span>=<span class="st">"nav"</span><span class="tg">&gt;</span>'],
-    ['  <span class="tg">&lt;a</span> <span class="at">class</span>=<span class="st">"btn"</span><span class="tg">&gt;</span>Book now<span class="tg">&lt;/a&gt;</span>'],
-    ['<span class="tg">&lt;/header&gt;</span>'],
-    ['<span class="tg">&lt;h1&gt;</span>Your Business, online.<span class="tg">&lt;/h1&gt;</span>'],
-    [''],
-    ['<span class="pr">.hero</span> { <span class="at">display</span>: grid; }'],
-    ['<span class="pr">.btn</span>  { <span class="at">background</span>: <span class="st">#0e1b33</span>; }'],
-    ['<span class="pr">@media</span> (max-width: 600px) {'],
-    ['  <span class="pr">.hero</span> { <span class="at">grid</span>: 1fr; }  <span style="color:#6b7a94">/* phones */</span>'],
-    ['}']
-  ];
-  var URL1 = 'your-business.com';
-  // phase: [duration ms, caption, url]
+  // [duration ms, caption, host, path]
   var PH = [
-    null,
-    [3400, 'Step 1 · Plan: we map out your pages and what each one needs to do.', URL1],
-    [3600, 'Step 2 · Design: your colors, your photos, your brand.', URL1],
-    [4200, 'Step 3 · Build: hand-coded, fast and clean.', URL1],
-    [3200, 'Step 4 · Mobile: it looks sharp on every phone.', URL1],
-    [2800, 'Step 5 · Launch: your website goes live.', URL1],
-    [4600, 'Real sites I’ve built: ThinkVision Consulting.', 'thinkvisionllc.com'],
-    [4600, 'Real sites I’ve built: Elevated Ink Tattoo Co.', 'elevatedinktattooshop.netlify.app']
+    [2400, 'It all starts with a blank page.', 'your-business.com', ''],
+    [4000, 'Add a Home page: your first impression.', 'your-business.com', ''],
+    [3600, 'Add an About page: tell your story.', 'your-business.com', '/about'],
+    [3600, 'Add a Services page: show what you offer.', 'your-business.com', '/services'],
+    [3800, 'Add a Contact page: make it easy to reach you.', 'your-business.com', '/contact'],
+    [3800, 'Launch: live on every screen, from desktop to phone.', 'your-business.com', ''],
+    [4800, 'Real sites I’ve built: ThinkVision Consulting.', 'thinkvisionllc.com', ''],
+    [4800, 'Real sites I’ve built: Elevated Ink Tattoo Co.', 'elevatedinktattooshop.netlify.app', '']
   ];
-  var phase = 0, timer = null, typeT = null, playing = !reduce;
+  var phase = -1, timer = null, subs = [], playing = !reduce;
 
-  function stripText(html){ var d=document.createElement('div'); d.innerHTML=html; return d.textContent; }
-  function typeUrl(text, instant){
-    clearInterval(typeT);
-    if(instant){ urlEl.textContent = text; return; }
-    var i = 0; urlEl.textContent = '';
-    typeT = setInterval(function(){ i++; urlEl.textContent = text.slice(0,i); if(i>=text.length) clearInterval(typeT); }, 70);
+  function later(fn, ms){ subs.push(setTimeout(fn, ms)); }
+  function clearSubs(){ subs.forEach(clearTimeout); subs = []; }
+  function caption(text){
+    capEl.classList.add('swap');
+    later(function(){ capEl.textContent = text; capEl.classList.remove('swap'); }, 220);
   }
-  var codeT = null;
-  function typeCode(instant){
-    clearInterval(codeT);
-    if(instant){ codeEl.innerHTML = CODE.map(function(l){return l[0];}).join('\n'); return; }
-    var line = 0, ch = 0; codeEl.innerHTML = '';
-    var done = [];
-    codeT = setInterval(function(){
-      if(line >= CODE.length){ clearInterval(codeT); return; }
-      var full = CODE[line][0], plain = stripText(full);
-      ch += 3;
-      if(ch >= plain.length){ done.push(full); line++; ch = 0; codeEl.innerHTML = done.join('\n'); }
-      else { codeEl.innerHTML = done.concat([plain.slice(0,ch).replace(/</g,'&lt;')]).join('\n'); }
-    }, 30);
+  function movePtr(xPct, yPct){ ptr.classList.remove('hide'); ptr.style.left = xPct + '%'; ptr.style.top = yPct + '%'; }
+  function posOf(el){
+    var a = page.getBoundingClientRect(), b = el.getBoundingClientRect();
+    return [ (b.left + b.width/2 - a.left) / a.width * 100, (b.top + b.height/2 - a.top) / a.height * 100 ];
+  }
+  function showPages(added, cur){
+    pls.forEach(function(el,i){ el.classList.toggle('in', i < added); el.classList.toggle('cur', i === cur); });
+    sls.forEach(function(el,i){ el.classList.toggle('in', i < added); el.classList.toggle('cur', i === cur); });
+  }
+  function showPage(i){
+    pgs.forEach(function(el,j){
+      el.classList.remove('on','gone');
+      if(j === i){ void el.offsetWidth; el.classList.add('on'); }
+      else if(i >= 0 && j < i) el.classList.add('gone');
+    });
   }
 
   function setPhase(p, instant){
+    clearSubs();
     phase = p;
-    for(var i=1;i<=5;i++) stage.classList.toggle('p'+i, p>=i && p<=5 || (p>5 && i<=2));
-    stage.classList.toggle('ex1', p===6);
-    stage.classList.toggle('ex2', p===7);
     var info = PH[p];
-    capEl.textContent = info[1];
-    if(p===1) typeUrl(info[2], instant);
-    else if(p===6 || p===7) typeUrl(info[2], instant);
-    else urlEl.textContent = info[2];
-    if(p===3) typeCode(instant);
-    else if(p<3) { clearInterval(codeT); codeEl.innerHTML=''; }
+    stage.classList.toggle('has-nav', p >= 1);
+    stage.classList.toggle('live', p >= 5);
+    stage.classList.toggle('ex1', p === 6);
+    stage.classList.toggle('ex2', p === 7);
+    hostEl.textContent = info[2];
+    if(instant){ capEl.textContent = info[1]; } else { caption(info[1]); }
+
+    if(p === 0){
+      showPages(0, -1); showPage(-1); pathEl.textContent = ''; ptr.classList.add('hide');
+      if(!instant){ later(function(){ movePtr(...posOf(addBtn)); }, 1100); }
+    } else if(p <= 4){
+      var idx = p - 1;
+      if(instant){
+        showPages(p, idx); showPage(idx); pathEl.textContent = info[3]; ptr.classList.add('hide');
+      } else {
+        showPages(idx, idx - 1);                       // earlier pages already there
+        movePtr(...posOf(addBtn));
+        later(function(){
+          addBtn.classList.add('press'); rip.style.left = ptr.style.left; rip.style.top = ptr.style.top;
+          rip.classList.remove('go'); void rip.offsetWidth; rip.classList.add('go');
+        }, 800);
+        later(function(){ addBtn.classList.remove('press'); showPages(p, idx); }, 1000);
+        later(function(){ showPage(idx); pathEl.textContent = info[3]; movePtr(64, 62); }, 1250);
+        later(function(){ ptr.classList.add('hide'); }, 2600);
+      }
+    } else {
+      ptr.classList.add('hide'); pathEl.textContent = '';
+      showPages(4, 0); showPage(0);
+    }
+
     chips.forEach(function(c){
-      var n = +c.dataset.p, cp = p>=6 ? 6 : p;
-      c.classList.toggle('active', n===cp);
-      c.classList.toggle('done', n<cp);
-      c.style.setProperty('--dur', (p>=6 ? (PH[6][0]+PH[7][0]) : info[0]) + 'ms');
-      if(n===cp && !(p===7)){ var b=c.querySelector('i'); b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }
+      var n = +c.dataset.p, cp = Math.min(p, 6);
+      c.classList.toggle('active', n === cp);
+      c.classList.toggle('done', n < cp);
+      if(n === cp){
+        c.style.setProperty('--dur', (p >= 6 ? PH[6][0] + PH[7][0] : info[0]) + 'ms');
+        if(p !== 7){ var b = c.querySelector('i'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+      }
     });
   }
 
   function schedule(){
     clearTimeout(timer);
-    if(!playing || !PH[phase]) return;
+    if(!playing || phase < 0) return;
     timer = setTimeout(function(){
-      var next = phase >= 7 ? 1 : phase + 1;
-      if(next===1){ stage.className = stage.className.replace(/\b(p\d|ex\d)\b/g,'').trim(); void stage.offsetWidth; }
-      setPhase(next); schedule();
+      setPhase(phase >= 7 ? 0 : phase + 1);
+      schedule();
     }, PH[phase][0]);
   }
 
@@ -622,30 +810,70 @@ button{font-family:inherit}
     playBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
     document.getElementById('playTxt').textContent = on ? 'Pause' : 'Play';
     document.getElementById('playIco').innerHTML = on ? '<path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path fill="currentColor" d="M7 4l13 8-13 8z"/>';
-    if(on) schedule(); else clearTimeout(timer);
+    if(on) schedule(); else { clearTimeout(timer); }
   }
 
   playBtn.addEventListener('click', function(){ setPlaying(!playing); });
   chips.forEach(function(c){
-    c.addEventListener('click', function(){
-      setPhase(+c.dataset.p, true);
-      setPlaying(false);
-    });
+    c.addEventListener('click', function(){ setPlaying(false); setPhase(+c.dataset.p, true); });
   });
 
-  // Pause when the animation is off screen (saves battery on phones)
   if('IntersectionObserver' in window){
-    var wasPlaying = playing;
     new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting){ wasPlaying = playing; if(playing){ clearTimeout(timer); } }
-        else if(wasPlaying && playing){ schedule(); }
-      });
+      if(!es[0].isIntersecting) clearTimeout(timer); else if(playing) schedule();
     }).observe(stage);
   }
 
   if(reduce){ setPhase(5, true); setPlaying(false); }
-  else { setTimeout(function(){ setPhase(1); schedule(); }, 400); }
+  else { setPhase(0); schedule(); }
+})();
+
+/* ── "More info" panel ── */
+(function(){
+  var btn = document.getElementById('moreBtn');
+  var side = document.getElementById('side');
+  var closeBtn = document.getElementById('sideClose');
+  var scrim = document.getElementById('scrim');
+  var stage = document.getElementById('stage');
+  var SECTIONS = ['contact','process','work'];
+
+  function open(sectionId){
+    document.body.classList.add('side-open');
+    btn.setAttribute('aria-expanded','true');
+    side.removeAttribute('inert'); side.setAttribute('aria-hidden','false');
+    stage.setAttribute('inert','');
+    if(sectionId){
+      var t = document.getElementById(sectionId);
+      if(t) setTimeout(function(){ side.scrollTo({ top: t.offsetTop - 16, behavior: 'smooth' }); }, 350);
+    } else { side.scrollTop = 0; }
+    setTimeout(function(){ closeBtn.focus(); }, 60);
+  }
+  function close(){
+    document.body.classList.remove('side-open');
+    btn.setAttribute('aria-expanded','false');
+    side.setAttribute('inert',''); side.setAttribute('aria-hidden','true');
+    stage.removeAttribute('inert');
+    btn.focus();
+  }
+  window.cpSide = { open: open, close: close };
+
+  btn.addEventListener('click', function(){ document.body.classList.contains('side-open') ? close() : open(); });
+  closeBtn.addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape' || !document.body.classList.contains('side-open')) return;
+    if(e.target.closest && (e.target.closest('.cpc') || e.target.closest('#admin-overlay'))) return;
+    close();
+  });
+  // Links to #contact, #process or #work open the panel at that section
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(SECTIONS.indexOf(id) > -1){ e.preventDefault(); open(id); }
+  });
+  var h = location.hash.slice(1);
+  if(SECTIONS.indexOf(h) > -1) open(h);
 })();
 </script>
 
