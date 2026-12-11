@@ -49,16 +49,22 @@ button{font-family:inherit}
   text-shadow:0 1px 0 #c3ccdb,0 2px 0 #8e9bb2,0 3px 0 #5d6b86,0 4px 0 #3a4660,0 8px 18px rgba(0,0,0,.55)}
 .stage-title em{text-shadow:0 1px 0 #e0485a,0 2px 0 #b22234,0 3px 0 #8f1b2a,0 4px 0 #5e1019,0 8px 18px rgba(0,0,0,.55)}
 .stage-title em{color:var(--pink)}
-.stage-caption{font-size:15px;color:#dbe2ee;margin-top:6px;min-height:24px;transition:opacity .3s}
-.stage-caption.swap{opacity:0}
+.stage-cap{position:relative;z-index:3;display:inline-flex;align-items:center;gap:12px;max-width:100%;margin:0 auto 22px;padding:9px 20px 9px 9px;
+  background:rgba(8,8,10,.78);border:1px solid rgba(255,255,255,.16);border-radius:999px;backdrop-filter:blur(6px);
+  box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 4px rgba(61,139,255,.08)}
+.cap-n{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--rd,#e11d3f);color:#fff;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.cap-n.bump{transform:scale(1.25)}
+.stage-caption{font-size:clamp(16px,1.35vw,20px);font-weight:700;color:#fff;letter-spacing:.005em;transition:opacity .3s,transform .3s}
+.stage-caption.swap{opacity:0;transform:translateY(6px)}
 .play{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;
   font-size:13px;font-weight:700;padding:10px 14px;min-height:44px;cursor:pointer;backdrop-filter:blur(4px)}
 .play:hover{background:rgba(255,255,255,.16)}
-.stage-main{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:22px 64px 18px;min-height:0;perspective:1500px;perspective-origin:50% 42%}
+.stage-main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 64px 18px;min-height:0;perspective:1500px;perspective-origin:50% 42%}
 
 /* browser window */
 /* 3D scene: .scene follows the mouse, .pose changes per step, .bw-wrap floats */
-.scene{position:relative;width:min(1060px,100%,calc((100vh - 360px) * 1.6));transform-style:preserve-3d;will-change:transform}
+.scene{position:relative;width:min(1060px,100%,calc((100vh - 420px) * 1.6));transform-style:preserve-3d;will-change:transform}
 .pose{position:relative;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-6deg);transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
 .has-nav .pose{transform:rotateX(3deg) rotateY(-3deg)}
 .live .pose{transform:rotateX(7deg) rotateY(-17deg) translate3d(-3%,-5%,0) scale(.9)}
@@ -199,7 +205,7 @@ button{font-family:inherit}
 .ph-btn{height:16px;width:55%;border-radius:4px;background:var(--red)}
 .ph-card{height:30px;border-radius:5px;background:#f5f7fb;border:1px solid #e3e8f0}
 .live .phone{opacity:1;transform:translate3d(0,-6%,100px) rotateY(12deg) rotate(3deg)}
-.toast{position:absolute;top:54px;right:-26px;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:12px;padding:12px 16px;
+.toast{position:absolute;top:16%;right:-26px;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:12px;padding:12px 16px;
   font-weight:800;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.45);opacity:0;transform:translate3d(0,-14px,200px) scale(.85);transition:all .7s cubic-bezier(.34,1.56,.64,1) .9s}
 .toast .ok{width:26px;height:26px;border-radius:50%;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 .toast small{display:block;font-weight:600;color:var(--slate);font-size:12px}
@@ -325,6 +331,9 @@ button{font-family:inherit}
   .play{padding:10px 13px}
   .more{padding:10px 14px;font-size:13.5px}
   .stage-main{padding:20px 22px 52px}
+  .stage-cap{margin-bottom:16px;padding:7px 14px 7px 7px;gap:10px;border-radius:22px}
+  .cap-n{width:28px;height:28px;font-size:12px}
+  .stage-caption{font-size:14.5px;line-height:1.35}
   .scene{width:100%}
   .live .pose{transform:rotateX(6deg) rotateY(-12deg) translateX(-3%)}
   .live .phone{transform:translate3d(0,-8%,60px) rotateY(10deg) rotate(3deg)}
@@ -465,7 +474,6 @@ body{background:#000}
       <a href="#" class="sbrand"><svg class="brand-flag" aria-hidden="true" viewBox="0 0 247 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="247" height="130" fill="#ffffff"/><g fill="#b22234"><rect y="0.000" width="247" height="10.000"/><rect y="20.000" width="247" height="10.000"/><rect y="40.000" width="247" height="10.000"/><rect y="60.000" width="247" height="10.000"/><rect y="80.000" width="247" height="10.000"/><rect y="100.000" width="247" height="10.000"/><rect y="120.000" width="247" height="10.000"/></g><rect width="98.8" height="70" fill="#3c3b6e"/><g fill="#ffffff"><polygon points="8.19,3.02 9.09,5.78 11.99,5.78 9.64,7.49 10.54,10.26 8.19,8.55 5.84,10.26 6.74,7.49 4.39,5.78 7.29,5.78"/><polygon points="24.57,3.02 25.47,5.78 28.37,5.78 26.02,7.49 26.92,10.26 24.57,8.55 22.22,10.26 23.12,7.49 20.77,5.78 23.67,5.78"/><polygon points="40.95,3.02 41.85,5.78 44.75,5.78 42.40,7.49 43.30,10.26 40.95,8.55 38.60,10.26 39.50,7.49 37.15,5.78 40.05,5.78"/><polygon points="57.33,3.02 58.23,5.78 61.13,5.78 58.78,7.49 59.68,10.26 57.33,8.55 54.98,10.26 55.88,7.49 53.53,5.78 56.43,5.78"/><polygon points="73.71,3.02 74.61,5.78 77.51,5.78 75.16,7.49 76.06,10.26 73.71,8.55 71.36,10.26 72.26,7.49 69.91,5.78 72.81,5.78"/><polygon points="90.09,3.02 90.99,5.78 93.89,5.78 91.54,7.49 92.44,10.26 90.09,8.55 87.74,10.26 88.64,7.49 86.29,5.78 89.19,5.78"/><polygon points="16.38,10.04 17.28,12.80 20.18,12.80 17.83,14.51 18.73,17.28 16.38,15.57 14.03,17.28 14.93,14.51 12.58,12.80 15.48,12.80"/><polygon points="32.76,10.04 33.66,12.80 36.56,12.80 34.21,14.51 35.11,17.28 32.76,15.57 30.41,17.28 31.31,14.51 28.96,12.80 31.86,12.80"/><polygon points="49.14,10.04 50.04,12.80 52.94,12.80 50.59,14.51 51.49,17.28 49.14,15.57 46.79,17.28 47.69,14.51 45.34,12.80 48.24,12.80"/><polygon points="65.52,10.04 66.42,12.80 69.32,12.80 66.97,14.51 67.87,17.28 65.52,15.57 63.17,17.28 64.07,14.51 61.72,12.80 64.62,12.80"/><polygon points="81.90,10.04 82.80,12.80 85.70,12.80 83.35,14.51 84.25,17.28 81.90,15.57 79.55,17.28 80.45,14.51 78.10,12.80 81.00,12.80"/><polygon points="8.19,17.06 9.09,19.82 11.99,19.82 9.64,21.53 10.54,24.30 8.19,22.59 5.84,24.30 6.74,21.53 4.39,19.82 7.29,19.82"/><polygon points="24.57,17.06 25.47,19.82 28.37,19.82 26.02,21.53 26.92,24.30 24.57,22.59 22.22,24.30 23.12,21.53 20.77,19.82 23.67,19.82"/><polygon points="40.95,17.06 41.85,19.82 44.75,19.82 42.40,21.53 43.30,24.30 40.95,22.59 38.60,24.30 39.50,21.53 37.15,19.82 40.05,19.82"/><polygon points="57.33,17.06 58.23,19.82 61.13,19.82 58.78,21.53 59.68,24.30 57.33,22.59 54.98,24.30 55.88,21.53 53.53,19.82 56.43,19.82"/><polygon points="73.71,17.06 74.61,19.82 77.51,19.82 75.16,21.53 76.06,24.30 73.71,22.59 71.36,24.30 72.26,21.53 69.91,19.82 72.81,19.82"/><polygon points="90.09,17.06 90.99,19.82 93.89,19.82 91.54,21.53 92.44,24.30 90.09,22.59 87.74,24.30 88.64,21.53 86.29,19.82 89.19,19.82"/><polygon points="16.38,24.08 17.28,26.84 20.18,26.84 17.83,28.55 18.73,31.32 16.38,29.61 14.03,31.32 14.93,28.55 12.58,26.84 15.48,26.84"/><polygon points="32.76,24.08 33.66,26.84 36.56,26.84 34.21,28.55 35.11,31.32 32.76,29.61 30.41,31.32 31.31,28.55 28.96,26.84 31.86,26.84"/><polygon points="49.14,24.08 50.04,26.84 52.94,26.84 50.59,28.55 51.49,31.32 49.14,29.61 46.79,31.32 47.69,28.55 45.34,26.84 48.24,26.84"/><polygon points="65.52,24.08 66.42,26.84 69.32,26.84 66.97,28.55 67.87,31.32 65.52,29.61 63.17,31.32 64.07,28.55 61.72,26.84 64.62,26.84"/><polygon points="81.90,24.08 82.80,26.84 85.70,26.84 83.35,28.55 84.25,31.32 81.90,29.61 79.55,31.32 80.45,28.55 78.10,26.84 81.00,26.84"/><polygon points="8.19,31.10 9.09,33.86 11.99,33.86 9.64,35.57 10.54,38.34 8.19,36.63 5.84,38.34 6.74,35.57 4.39,33.86 7.29,33.86"/><polygon points="24.57,31.10 25.47,33.86 28.37,33.86 26.02,35.57 26.92,38.34 24.57,36.63 22.22,38.34 23.12,35.57 20.77,33.86 23.67,33.86"/><polygon points="40.95,31.10 41.85,33.86 44.75,33.86 42.40,35.57 43.30,38.34 40.95,36.63 38.60,38.34 39.50,35.57 37.15,33.86 40.05,33.86"/><polygon points="57.33,31.10 58.23,33.86 61.13,33.86 58.78,35.57 59.68,38.34 57.33,36.63 54.98,38.34 55.88,35.57 53.53,33.86 56.43,33.86"/><polygon points="73.71,31.10 74.61,33.86 77.51,33.86 75.16,35.57 76.06,38.34 73.71,36.63 71.36,38.34 72.26,35.57 69.91,33.86 72.81,33.86"/><polygon points="90.09,31.10 90.99,33.86 93.89,33.86 91.54,35.57 92.44,38.34 90.09,36.63 87.74,38.34 88.64,35.57 86.29,33.86 89.19,33.86"/><polygon points="16.38,38.12 17.28,40.88 20.18,40.88 17.83,42.59 18.73,45.36 16.38,43.65 14.03,45.36 14.93,42.59 12.58,40.88 15.48,40.88"/><polygon points="32.76,38.12 33.66,40.88 36.56,40.88 34.21,42.59 35.11,45.36 32.76,43.65 30.41,45.36 31.31,42.59 28.96,40.88 31.86,40.88"/><polygon points="49.14,38.12 50.04,40.88 52.94,40.88 50.59,42.59 51.49,45.36 49.14,43.65 46.79,45.36 47.69,42.59 45.34,40.88 48.24,40.88"/><polygon points="65.52,38.12 66.42,40.88 69.32,40.88 66.97,42.59 67.87,45.36 65.52,43.65 63.17,45.36 64.07,42.59 61.72,40.88 64.62,40.88"/><polygon points="81.90,38.12 82.80,40.88 85.70,40.88 83.35,42.59 84.25,45.36 81.90,43.65 79.55,45.36 80.45,42.59 78.10,40.88 81.00,40.88"/><polygon points="8.19,45.14 9.09,47.90 11.99,47.90 9.64,49.61 10.54,52.38 8.19,50.67 5.84,52.38 6.74,49.61 4.39,47.90 7.29,47.90"/><polygon points="24.57,45.14 25.47,47.90 28.37,47.90 26.02,49.61 26.92,52.38 24.57,50.67 22.22,52.38 23.12,49.61 20.77,47.90 23.67,47.90"/><polygon points="40.95,45.14 41.85,47.90 44.75,47.90 42.40,49.61 43.30,52.38 40.95,50.67 38.60,52.38 39.50,49.61 37.15,47.90 40.05,47.90"/><polygon points="57.33,45.14 58.23,47.90 61.13,47.90 58.78,49.61 59.68,52.38 57.33,50.67 54.98,52.38 55.88,49.61 53.53,47.90 56.43,47.90"/><polygon points="73.71,45.14 74.61,47.90 77.51,47.90 75.16,49.61 76.06,52.38 73.71,50.67 71.36,52.38 72.26,49.61 69.91,47.90 72.81,47.90"/><polygon points="90.09,45.14 90.99,47.90 93.89,47.90 91.54,49.61 92.44,52.38 90.09,50.67 87.74,52.38 88.64,49.61 86.29,47.90 89.19,47.90"/><polygon points="16.38,52.16 17.28,54.92 20.18,54.92 17.83,56.63 18.73,59.40 16.38,57.69 14.03,59.40 14.93,56.63 12.58,54.92 15.48,54.92"/><polygon points="32.76,52.16 33.66,54.92 36.56,54.92 34.21,56.63 35.11,59.40 32.76,57.69 30.41,59.40 31.31,56.63 28.96,54.92 31.86,54.92"/><polygon points="49.14,52.16 50.04,54.92 52.94,54.92 50.59,56.63 51.49,59.40 49.14,57.69 46.79,59.40 47.69,56.63 45.34,54.92 48.24,54.92"/><polygon points="65.52,52.16 66.42,54.92 69.32,54.92 66.97,56.63 67.87,59.40 65.52,57.69 63.17,59.40 64.07,56.63 61.72,54.92 64.62,54.92"/><polygon points="81.90,52.16 82.80,54.92 85.70,54.92 83.35,56.63 84.25,59.40 81.90,57.69 79.55,59.40 80.45,56.63 78.10,54.92 81.00,54.92"/><polygon points="8.19,59.18 9.09,61.94 11.99,61.94 9.64,63.65 10.54,66.42 8.19,64.71 5.84,66.42 6.74,63.65 4.39,61.94 7.29,61.94"/><polygon points="24.57,59.18 25.47,61.94 28.37,61.94 26.02,63.65 26.92,66.42 24.57,64.71 22.22,66.42 23.12,63.65 20.77,61.94 23.67,61.94"/><polygon points="40.95,59.18 41.85,61.94 44.75,61.94 42.40,63.65 43.30,66.42 40.95,64.71 38.60,66.42 39.50,63.65 37.15,61.94 40.05,61.94"/><polygon points="57.33,59.18 58.23,61.94 61.13,61.94 58.78,63.65 59.68,66.42 57.33,64.71 54.98,66.42 55.88,63.65 53.53,61.94 56.43,61.94"/><polygon points="73.71,59.18 74.61,61.94 77.51,61.94 75.16,63.65 76.06,66.42 73.71,64.71 71.36,66.42 72.26,63.65 69.91,61.94 72.81,61.94"/><polygon points="90.09,59.18 90.99,61.94 93.89,61.94 91.54,63.65 92.44,66.42 90.09,64.71 87.74,66.42 88.64,63.65 86.29,61.94 89.19,61.94"/></g></svg><span>Cyber<em>Patriot</em></span></a>
       <div class="stage-eyebrow">Watch a website come together</div>
       <h1 class="stage-title" id="stageTitle">From a blank page to <em>your live website</em></h1>
-      <p class="stage-caption" id="caption" aria-live="polite">It all starts with a blank page.</p>
     </div>
     <div class="top-actions">
       <button class="play" id="playBtn" type="button" aria-pressed="false">
@@ -480,6 +488,7 @@ body{background:#000}
   </div>
 
   <div class="stage-main">
+    <p class="stage-cap"><span class="cap-n" id="capN" aria-hidden="true">01</span><span class="stage-caption" id="caption" aria-live="polite">It all starts with a blank page.</span></p>
     <div class="scene" id="scene"><div class="pose">
     <div class="floor" aria-hidden="true"></div>
     <div class="bw-wrap">
@@ -995,6 +1004,8 @@ window.cpPointer = { x: 0, y: 0 };
     stage.classList.toggle('ex2', p === 7);
     hostEl.textContent = info[2];
     if(instant){ capEl.textContent = info[1]; } else { caption(info[1]); }
+    var capN = document.getElementById('capN'), num = '0' + (Math.min(p, 6) + 1);
+    if(capN.textContent !== num){ capN.textContent = num; capN.classList.remove('bump'); void capN.offsetWidth; capN.classList.add('bump'); later(function(){ capN.classList.remove('bump'); }, 400); }
 
     if(p === 0){
       showPages(0, -1); showPage(-1); pathEl.textContent = ''; ptr.classList.add('hide');
